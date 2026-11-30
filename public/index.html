@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SICHN Online Internship Application Portal | Sindh Institute of Child Health &amp; Neonatology</title>
+  <meta name="description" content="Official Online Internship Application Portal for Sindh Institute of Child Health & Neonatology (SICHN), PGME Department. Apply for Medical, Nursing, Allied Health, Research, and Administrative internships.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Custom SICHN Enterprise CSS -->
+  <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Government of Sindh Top Authority Bar -->
+  <div class="top-gov-bar py-1.5 px-4 sm:px-8 border-b border-teal-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between text-xs">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 font-semibold">
+          <i class="fa-solid fa-star-and-crescent text-amber-400"></i> Government of Sindh
+        </span>
+        <span class="text-teal-300">|</span>
+        <span class="text-teal-100 hidden sm:inline">Sindh Institute Of Child Health & Neonatology </span>
+      </div>
+      <div class="flex items-center gap-4 text-teal-200">
+        <span class="hidden md:inline"><i class="fa-solid fa-phone text-amber-400 mr-1"></i> Helpline: +92-21-00000000</span>
+        <span><i class="fa-solid fa-envelope text-amber-400 mr-1"></i> pgme@sichn.gov.pk</span>
+        <a href="/admin.html" class="bg-teal-900/80 hover:bg-teal-900 text-amber-300 font-bold px-2.5 py-0.5 rounded border border-amber-400/40 transition flex items-center gap-1">
+          <i class="fa-solid fa-shield-halved text-xs"></i> PGME Staff Login
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Institutional Header -->
+  <header class="main-header sticky top-0 z-40 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="/assets/logo.png" alt="SICHN Logo" class="h-16 sm:h-20 w-auto">
+      </div>
+      <!-- Quick Navigation Tabs -->
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <button id="nav-apply-tab" class="px-4 py-2 text-sm font-bold rounded-lg bg-teal-800 text-white shadow-sm hover:bg-teal-900 transition flex items-center gap-2">
+          <i class="fa-solid fa-file-signature"></i> Apply Online
+        </button>
+        <button id="nav-track-tab" class="px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass"></i> Track Status
+        </button>
+        <button id="nav-guide-tab" class="px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition hidden md:flex items-center gap-2">
+          <i class="fa-solid fa-circle-info"></i> Instructions
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Notification Ticker -->
+  <div class="notice-ticker py-2 px-4 sm:px-8 shadow-inner">
+    <div class="max-w-7xl mx-auto flex items-center justify-between text-xs sm:text-sm">
+      <div class="flex items-center gap-2 truncate">
+        <span class="bg-amber-600 text-white font-bold text-[10px] px-2 py-0.5 rounded uppercase tracking-wide shrink-0">Official Notice</span>
+        <span class="truncate font-medium">SICHN PGME Online Internship Applications are officially open. Incomplete submissions without required PDF credentials will be disqualified.</span>
+      </div>
+      <span class="text-xs font-bold text-amber-900 shrink-0 ml-4 hidden lg:inline">Screen Reader Support Enabled</span>
+    </div>
+  </div>
+
+  <!-- Draft Restoration Alert (Dynamic) -->
+  <div id="draft-resume-banner" class="hidden bg-emerald-50 border-y border-emerald-200 py-2.5 px-4 sm:px-8 text-emerald-900 text-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-clock-rotate-left text-emerald-600 text-lg"></i>
+        <span>You have an unfinished application draft saved on <strong id="draft-timestamp">recently</strong>.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-resume-draft" class="btn btn-primary btn-sm py-1 px-3 text-xs">
+          <i class="fa-solid fa-arrow-rotate-right"></i> Resume Draft
+        </button>
+        <button id="btn-discard-draft" class="btn btn-secondary btn-sm py-1 px-3 text-xs">
+          Discard &amp; Start Fresh
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero & Program Overview (Visible in Apply mode) -->
+  <section id="hero-section" class="bg-gradient-to-b from-teal-900 to-teal-950 text-white py-10 px-4 sm:px-8 border-b-4 border-amber-500 shadow-md">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 bg-teal-800/80 border border-teal-600 text-amber-300 text-xs px-3 py-1 rounded-full font-bold mb-3 uppercase tracking-wider">
+            <i class="fa-solid fa-graduation-cap"></i> SICHN PGME Internship Portal
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white mb-3">
+            SINDH INSTITUTE OF CHILD HEALTH &amp; NEONATOLOGY
+          </h1>
+          <p class="text-teal-100 text-base sm:text-lg font-light leading-relaxed mb-4">
+            Online Internship Application for Medical, Nursing, Allied Health Sciences, Research, Administrative, and Biomedical disciplines.
+          </p>
+          <div class="flex flex-wrap gap-4 text-xs sm:text-sm text-teal-200">
+            <div class="flex items-center gap-1.5 bg-teal-800/50 px-3 py-1.5 rounded-md border border-teal-700/50">
+              <i class="fa-solid fa-hospital text-amber-400"></i> 4 Regional Hospital Campuses
+            </div>
+            <div class="flex items-center gap-1.5 bg-teal-800/50 px-3 py-1.5 rounded-md border border-teal-700/50">
+              <i class="fa-solid fa-baby text-amber-400"></i> Premier Level-III/IV NICU &amp; PICU
+            </div>
+            <div class="flex items-center gap-1.5 bg-teal-800/50 px-3 py-1.5 rounded-md border border-teal-700/50">
+              <i class="fa-solid fa-certificate text-amber-400"></i> Official PGME Certificate
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-teal-800/60 p-5 rounded-2xl border border-teal-700/70 backdrop-blur-sm shadow-lg text-sm">
+          <h2 class="font-bold text-white text-base mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-clipboard-list text-amber-400"></i> Instructions Summary
+          </h2>
+          <ul class="space-y-1.5 text-xs text-teal-100">
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <span>Complete all mandatory fields marked with an asterisk (*).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <span>Information must match official CNIC &amp; university transcripts.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <span>Upload clear PDF documents (Max 8MB per file).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <span>Applications will be evaluated by the PGME Selection Committee.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION CONTENT AREA -->
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-8 py-8">
+
+    <!-- VIEW 1: APPLICATION WIZARD -->
+    <div id="view-apply">
+
+      <!-- Stepper Indicator -->
+      <div class="stepper-container max-w-4xl mx-auto">
+        <div id="stepperProgressFill" class="stepper-progress-fill" style="width: 0%;"></div>
+
+        <div class="step-item active" data-step="1">
+          <div class="step-circle">1</div>
+          <div class="step-title">Personal</div>
+        </div>
+        <div class="step-item" data-step="2">
+          <div class="step-circle">2</div>
+          <div class="step-title">Academic</div>
+        </div>
+        <div class="step-item" data-step="3">
+          <div class="step-circle">3</div>
+          <div class="step-title">Internship</div>
+        </div>
+        <div class="step-item" data-step="4">
+          <div class="step-circle">4</div>
+          <div class="step-title">Documents</div>
+        </div>
+        <div class="step-item" data-step="5">
+          <div class="step-circle">5</div>
+          <div class="step-title">Declaration</div>
+        </div>
+        <div class="step-item" data-step="6">
+          <div class="step-circle">6</div>
+          <div class="step-title">Review</div>
+        </div>
+        <div class="step-item" data-step="7">
+          <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+          <div class="step-title">Slip</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: PERSONAL INFORMATION -->
+      <div id="step-1" class="wizard-section">
+        <div class="form-card max-w-4xl mx-auto">
+          <div class="flex items-center justify-between border-b pb-4 mb-6">
+            <div>
+              <span class="section-badge mb-1">Section 1 of 7</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 1 – Personal Information</h2>
+              <p class="text-xs text-slate-500 mt-1">Provide your legal identity information as it appears on your CNIC / B-Form.</p>
+            </div>
+            <i class="fa-solid fa-user-doctor text-3xl text-teal-700/30 hidden sm:block"></i>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Full Name -->
+            <div>
+              <label for="full_name" class="form-label">Full Name <span class="req">*</span></label>
+              <input type="text" id="full_name" class="form-control" placeholder="e.g. Dr. Ayesha Siddiqui" autocomplete="name">
+              <div class="form-hint">As registered on Matriculation certificate / PM&amp;DC / PNC.</div>
+            </div>
+
+            <!-- Father's Name -->
+            <div>
+              <label for="father_name" class="form-label">Father's Name <span class="req">*</span></label>
+              <input type="text" id="father_name" class="form-control" placeholder="e.g. Muhammad Tariq Siddiqui">
+            </div>
+
+            <!-- CNIC / B-Form Number -->
+            <div>
+              <label for="cnic" class="form-label">CNIC / B-Form Number <span class="req">*</span></label>
+              <input type="text" id="cnic" class="form-control font-mono" placeholder="42101-1234567-1" maxlength="15">
+              <div class="form-hint">13 digits standard Pakistani identity format.</div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div>
+              <label for="dob" class="form-label">Date of Birth <span class="req">*</span></label>
+              <input type="date" id="dob" class="form-control">
+              <div class="form-hint">Month, day, year</div>
+            </div>
+
+            <!-- Gender -->
+            <div>
+              <label for="gender" class="form-label">Gender <span class="req">*</span></label>
+              <select id="gender" class="form-select">
+                <option value="">-- Select Gender --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <!-- Mobile Number -->
+            <div>
+              <label for="mobile" class="form-label">Mobile Number (WhatsApp) <span class="req">*</span></label>
+              <input type="tel" id="mobile" class="form-control font-mono" placeholder="0300-1234567" maxlength="12">
+              <div class="form-hint">Official contact for interview/selection alerts.</div>
+            </div>
+
+            <!-- Email Address -->
+            <div class="md:col-span-2">
+              <label for="email" class="form-label">Email Address <span class="req">*</span></label>
+              <input type="email" id="email" class="form-control" placeholder="candidate@example.com" autocomplete="email">
+              <div class="form-hint">Ensure this email is active. Selection letters and verification notices are sent here.</div>
+            </div>
+
+            <!-- Permanent Address -->
+            <div class="md:col-span-2">
+              <label for="permanent_address" class="form-label">Permanent Address <span class="req">*</span></label>
+              <textarea id="permanent_address" rows="2" class="form-control" placeholder="House/Apartment #, Street, Sector, Area, City, Province"></textarea>
+            </div>
+
+            <!-- Current Address -->
+            <div class="md:col-span-2">
+              <div class="flex items-center justify-between mb-1">
+                <label for="current_address" class="form-label mb-0">Current Residential Address <span class="req">*</span></label>
+                <label class="inline-flex items-center gap-1.5 text-xs text-teal-800 font-semibold cursor-pointer">
+                  <input type="checkbox" id="same_address" class="rounded text-teal-600 focus:ring-teal-500"> Same as Permanent Address
+                </label>
+              </div>
+              <textarea id="current_address" rows="2" class="form-control" placeholder="Hostel / Current residence in Sindh or elsewhere"></textarea>
+            </div>
+
+            <!-- Emergency Contact Number -->
+            <div>
+              <label for="emergency_contact" class="form-label">Emergency Contact Number <span class="req">*</span></label>
+              <input type="tel" id="emergency_contact" class="form-control font-mono" placeholder="03XX-XXXXXXX">
+            </div>
+
+            <!-- Emergency Relationship -->
+            <div>
+              <label for="emergency_relation" class="form-label">Relationship to Emergency Contact <span class="req">*</span></label>
+              <select id="emergency_relation" class="form-select">
+                <option value="Father">Father</option>
+                <option value="Mother">Mother</option>
+                <option value="Spouse">Spouse</option>
+                <option value="Brother/Sister">Brother / Sister</option>
+                <option value="Guardian">Legal Guardian</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Wizard Actions -->
+          <div class="flex justify-end mt-8 pt-4 border-t border-slate-100">
+            <button type="button" class="btn btn-primary btn-next-step">
+              Next: Academic Information <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: ACADEMIC INFORMATION -->
+      <div id="step-2" class="wizard-section hidden">
+        <div class="form-card max-w-4xl mx-auto">
+          <div class="flex items-center justify-between border-b pb-4 mb-6">
+            <div>
+              <span class="section-badge mb-1">Section 2 of 7</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 2 – Academic Information</h2>
+              <p class="text-xs text-slate-500 mt-1">Enter your highest academic credentials and educational institution details.</p>
+            </div>
+            <i class="fa-solid fa-book-medical text-3xl text-teal-700/30 hidden sm:block"></i>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Highest Qualification -->
+            <div>
+              <label for="qualification" class="form-label">Current / Highest Qualification <span class="req">*</span></label>
+              <select id="qualification" class="form-select">
+                <option value="">-- Select Qualification --</option>
+                <option value="Matriculation">1. Matriculation</option>
+                <option value="Intermediate">2. Intermediate (FSc Pre-Medical)</option>
+                <option value="Diploma">3. Diploma</option>
+                <option value="Bachelor's Degree">4. Bachelor's Degree (MBBS, BSN, DPT, etc.)</option>
+                <option value="Master's Degree">5. Master's Degree</option>
+                <option value="MPhil / MS">6. MPhil / MS</option>
+                <option value="PhD">7. PhD</option>
+                <option value="Other">8. Other</option>
+              </select>
+            </div>
+
+            <!-- Degree / Program Name -->
+            <div>
+              <label for="degree_name" class="form-label">Degree / Program Name <span class="req">*</span></label>
+              <input type="text" id="degree_name" class="form-control" placeholder="e.g. MBBS, BS Nursing, DPT, PharmD, BS Public Health">
+              <div class="form-hint">Official program nomenclature.</div>
+            </div>
+
+            <!-- University / Institute Name -->
+            <div>
+              <label for="institute_name" class="form-label">University / Institute Name <span class="req">*</span></label>
+              <input type="text" id="institute_name" class="form-control" list="popular_univs" placeholder="e.g. Dow University of Health Sciences">
+              <datalist id="popular_univs">
+                <option value="Dow University of Health Sciences (DUHS), Karachi">
+                <option value="Jinnah Sindh Medical University (JSMU), Karachi">
+                <option value="Aga Khan University (AKU), Karachi">
+                <option value="Liaquat University of Medical & Health Sciences (LUMHS), Jamshoro">
+                <option value="Shaheed Mohtarma Benazir Bhutto Medical University (SMBBMU), Larkana">
+                <option value="Peoples University of Medical & Health Sciences (PUMHSW), Nawabshah">
+                <option value="University of Karachi (UoK), Karachi">
+                <option value="Ziauddin University, Karachi">
+                <option value="Hamdard University, Karachi">
+                <option value="Baqai Medical University, Karachi">
+              </datalist>
+            </div>
+
+            <!-- Institute City -->
+            <div>
+              <label for="institute_city" class="form-label">Institute City <span class="req">*</span></label>
+              <input type="text" id="institute_city" class="form-control" placeholder="e.g. Karachi, Jamshoro, Sukkur, Larkana">
+            </div>
+
+            <!-- Year of Admission -->
+            <div>
+              <label for="year_admission" class="form-label">Year of Admission <span class="req">*</span></label>
+              <select id="year_admission" class="form-select">
+                <option value="">-- Select Year --</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+                <option value="2017">2017</option>
+              </select>
+            </div>
+
+            <!-- Year of Completion / Expected Completion -->
+            <div>
+              <label for="year_completion" class="form-label">Year of Completion / Expected Completion <span class="req">*</span></label>
+              <select id="year_completion" class="form-select">
+                <option value="">-- Select Year --</option>
+                <option value="2030">2030</option>
+                <option value="2029">2029</option>
+                <option value="2028">2028</option>
+                <option value="2027">2027</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+              </select>
+            </div>
+
+            <!-- Marks / CGPA -->
+            <div>
+              <label for="marks_cgpa" class="form-label">Marks / CGPA <span class="req">*</span></label>
+              <input type="text" id="marks_cgpa" class="form-control" placeholder="e.g. 3.82 CGPA or 79.5%">
+              <div class="form-hint">Mention either CGPA (e.g. 3.65/4.00) or Percentage marks.</div>
+            </div>
+
+            <!-- Are you currently enrolled? -->
+            <div>
+              <label for="is_enrolled" class="form-label">Are you currently enrolled? <span class="req">*</span></label>
+              <select id="is_enrolled" class="form-select">
+                <option value="">-- Select --</option>
+                <option value="Yes">Yes (Currently a student)</option>
+                <option value="No">No (Graduated)</option>
+              </select>
+            </div>
+
+            <!-- Current Year / Semester (Conditional) -->
+            <div id="current_year_container" class="md:col-span-2 hidden">
+              <label for="current_year" class="form-label">Current Academic Year / Professional Phase</label>
+              <input type="text" id="current_year" class="form-control" placeholder="e.g. 4th Year MBBS, Final Year BSN, Semester 7">
+            </div>
+          </div>
+
+          <!-- Wizard Actions -->
+          <div class="flex items-center justify-between mt-8 pt-4 border-t border-slate-100">
+            <button type="button" class="btn btn-secondary btn-prev-step">
+              <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+            <button type="button" class="btn btn-primary btn-next-step">
+              Next: Internship Details <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: INTERNSHIP DETAILS -->
+      <div id="step-3" class="wizard-section hidden">
+        <div class="form-card max-w-4xl mx-auto">
+          <div class="flex items-center justify-between border-b pb-4 mb-6">
+            <div>
+              <span class="section-badge mb-1">Section 3 of 7</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 3 – Internship Details</h2>
+              <p class="text-xs text-slate-500 mt-1">Select your discipline, department preference, and hospital location within SICHN network.</p>
+            </div>
+            <i class="fa-solid fa-stethoscope text-3xl text-teal-700/30 hidden sm:block"></i>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Internship Category -->
+            <div class="md:col-span-2">
+              <label for="category" class="form-label">Internship Category <span class="req">*</span></label>
+              <select id="category" class="form-select font-semibold text-teal-900 bg-teal-50/50">
+                <option value="">-- Select Category --</option>
+                <option value="Medical Students">1. Medical Students (MBBS / House Officers / Electives)</option>
+                <option value="Nursing Students">2. Nursing Students (BSN / Post-RN / General Nursing)</option>
+                <option value="Allied Health Sciences">3. Allied Health Sciences (Radiology, Lab, Pharmacy, Rehab, DPT)</option>
+                <option value="Research Interns">4. Research Interns (Epidemiology, Clinical Trials, Health Data)</option>
+                <option value="Administrative Interns">5. Administrative Interns (Hospital Admin, Quality, HR, Finance)</option>
+                <option value="Biomedical Engineering & IT">6. Biomedical Engineering &amp; IT / Telemedicine</option>
+                <option value="Other">7. Other Relevant Disciplines</option>
+              </select>
+              <div class="form-hint">Department options below will adapt automatically to your category.</div>
+            </div>
+
+            <!-- Preferred Department -->
+            <div>
+              <label for="preferred_department" class="form-label">Preferred Department <span class="req">*</span></label>
+              <select id="preferred_department" class="form-select">
+                <option value="">-- Select Category First --</option>
+              </select>
+            </div>
+
+            <!-- Preferred Hospital / Location -->
+            <div>
+              <label for="preferred_location" class="form-label">Preferred Hospital / Location <span class="req">*</span></label>
+              <select id="preferred_location" class="form-select">
+                <option value="">-- Select Location --</option>
+                <option value="SICHN Karachi (Main Campus - Korangi)">SICHN Karachi (Main Campus - Korangi)</option>
+                <option value="SICHN Sukkur">SICHN Sukkur Campus</option>
+                <option value="SICHN Larkana">SICHN Larkana Pediatric Center</option>
+                <option value="SICHN Hyderabad Telemedicine Hub">SICHN Hyderabad Telemedicine &amp; Outreach Hub</option>
+              </select>
+            </div>
+
+            <!-- Preferred Internship Duration -->
+            <div>
+              <label for="preferred_duration" class="form-label">Preferred Internship Duration <span class="req">*</span></label>
+              <select id="preferred_duration" class="form-select">
+                <option value="">-- Select Duration --</option>
+                <option value="1 Month">1 Month</option>
+                <option value="2 Months">2 Months</option>
+                <option value="3 Months">3 Months</option>
+                <option value="6 Months">6 Months</option>
+                <option value="Elective / Customized">Elective / Customized</option>
+              </select>
+            </div>
+
+            <!-- Preferred Starting Date -->
+            <div>
+              <label for="preferred_start_date" class="form-label">Preferred Starting Date <span class="req">*</span></label>
+              <input type="date" id="preferred_start_date" class="form-control">
+              <div class="form-hint">Month, day, year (Must be an upcoming date).</div>
+            </div>
+
+            <!-- Have you completed an internship before? -->
+            <div class="md:col-span-2">
+              <label for="has_previous_internship" class="form-label">Have you completed an internship before? <span class="req">*</span></label>
+              <select id="has_previous_internship" class="form-select">
+                <option value="">-- Select --</option>
+                <option value="No">No (First internship experience)</option>
+                <option value="Yes">Yes (I have previous internship / observership experience)</option>
+              </select>
+            </div>
+
+            <!-- If yes, mention previous internship details -->
+            <div id="prev_intern_container" class="md:col-span-2 hidden">
+              <label for="previous_internship_details" class="form-label">If yes, mention previous internship details <span class="req">*</span></label>
+              <textarea id="previous_internship_details" rows="2" class="form-control" placeholder="Hospital/Organization name, department, duration, and key learnings..."></textarea>
+            </div>
+
+            <!-- Why do you want to join SICHN? -->
+            <div class="md:col-span-2">
+              <div class="flex items-center justify-between mb-1">
+                <label for="why_join" class="form-label mb-0">Why do you want to join SICHN? <span class="req">*</span></label>
+                <span id="why_join_counter" class="text-xs text-slate-500 font-medium">0 characters</span>
+              </div>
+              <textarea id="why_join" rows="4" class="form-control" placeholder="Describe your academic goals, interest in pediatric and neonatal healthcare, and how this internship aligns with your career path at SICHN..."></textarea>
+              <div class="form-hint">Statement of Purpose: Minimum 20 characters required. Reviewed closely by the PGME Committee.</div>
+            </div>
+          </div>
+
+          <!-- Wizard Actions -->
+          <div class="flex items-center justify-between mt-8 pt-4 border-t border-slate-100">
+            <button type="button" class="btn btn-secondary btn-prev-step">
+              <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+            <button type="button" class="btn btn-primary btn-next-step">
+              Next: Supporting Documents <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: DOCUMENT UPLOAD -->
+      <div id="step-4" class="wizard-section hidden">
+        <div class="form-card max-w-4xl mx-auto">
+          <div class="flex items-center justify-between border-b pb-4 mb-6">
+            <div>
+              <span class="section-badge mb-1">Section 4 of 7</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 4 – Document Upload</h2>
+              <p class="text-xs text-slate-500 mt-1">Upload clear, legible supporting documents. PDF format is strongly recommended (JPG/PNG also accepted, max 8MB each).</p>
+            </div>
+            <i class="fa-solid fa-file-arrow-up text-3xl text-teal-700/30 hidden sm:block"></i>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- CNIC / B-Form Document -->
+            <div>
+              <label class="form-label">CNIC / B-Form (Front &amp; Back) <span class="req">*</span></label>
+              <div class="upload-dropzone" id="dropzone-cnic">
+                <i class="fa-solid fa-id-card text-2xl text-slate-400 mb-1"></i>
+                <p class="text-xs text-slate-600 font-medium">Click or drag &amp; drop CNIC / B-Form</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">PDF, PNG, JPG (Max 8MB)</p>
+                <div id="preview-cnic" class="mt-2"></div>
+                <input type="file" id="file-cnic" class="hidden" accept=".pdf,image/png,image/jpeg">
+              </div>
+            </div>
+
+            <!-- Resume / CV -->
+            <div>
+              <label class="form-label">Updated Resume / CV <span class="req">*</span></label>
+              <div class="upload-dropzone" id="dropzone-resume">
+                <i class="fa-solid fa-file-lines text-2xl text-slate-400 mb-1"></i>
+                <p class="text-xs text-slate-600 font-medium">Click or drag &amp; drop updated CV</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">PDF preferred (Max 8MB)</p>
+                <div id="preview-resume" class="mt-2"></div>
+                <input type="file" id="file-resume" class="hidden" accept=".pdf,image/png,image/jpeg">
+              </div>
+            </div>
+
+            <!-- Passport Size Photograph -->
+            <div>
+              <label class="form-label">Recent Passport Size Photograph <span class="req">*</span></label>
+              <div class="upload-dropzone" id="dropzone-photo">
+                <i class="fa-solid fa-image text-2xl text-slate-400 mb-1"></i>
+                <p class="text-xs text-slate-600 font-medium">Click or drag &amp; drop blue/white background photo</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">JPG, PNG (Max 5MB)</p>
+                <div id="preview-photo" class="mt-2"></div>
+                <input type="file" id="file-photo" class="hidden" accept="image/png,image/jpeg">
+              </div>
+            </div>
+
+            <!-- Latest Academic Transcript / Marksheet -->
+            <div>
+              <label class="form-label">Latest Academic Transcript / Marksheet <span class="req">*</span></label>
+              <div class="upload-dropzone" id="dropzone-transcript">
+                <i class="fa-solid fa-file-contract text-2xl text-slate-400 mb-1"></i>
+                <p class="text-xs text-slate-600 font-medium">Click or drag &amp; drop transcript</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">PDF preferred (Max 8MB)</p>
+                <div id="preview-transcript" class="mt-2"></div>
+                <input type="file" id="file-transcript" class="hidden" accept=".pdf,image/png,image/jpeg">
+              </div>
+            </div>
+
+            <!-- Student ID Card / Bonafide Certificate -->
+            <div>
+              <label class="form-label">Student ID / Bonafide / HoD Recommendation Letter</label>
+              <div class="upload-dropzone" id="dropzone-enrollment">
+                <i class="fa-solid fa-stamp text-2xl text-slate-400 mb-1"></i>
+                <p class="text-xs text-slate-600 font-medium">Click or drag &amp; drop enrollment proof</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">PDF, PNG, JPG (Optional for graduates)</p>
+                <div id="preview-enrollment" class="mt-2"></div>
+                <input type="file" id="file-enrollment" class="hidden" accept=".pdf,image/png,image/jpeg">
+              </div>
+            </div>
+
+            <!-- Previous Internship Certificate (Optional) -->
+            <div>
+              <label class="form-label">Previous Internship Certificate (If applicable)</label>
+              <div class="upload-dropzone" id="dropzone-experience">
+                <i class="fa-solid fa-award text-2xl text-slate-400 mb-1"></i>
+                <p class="text-xs text-slate-600 font-medium">Click or drag &amp; drop prior certificate</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">PDF, PNG, JPG (Optional)</p>
+                <div id="preview-experience" class="mt-2"></div>
+                <input type="file" id="file-experience" class="hidden" accept=".pdf,image/png,image/jpeg">
+              </div>
+            </div>
+          </div>
+
+          <!-- Wizard Actions -->
+          <div class="flex items-center justify-between mt-8 pt-4 border-t border-slate-100">
+            <button type="button" class="btn btn-secondary btn-prev-step">
+              <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+            <button type="button" class="btn btn-primary btn-next-step">
+              Next: Undertaking &amp; Declaration <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5: DECLARATION -->
+      <div id="step-5" class="wizard-section hidden">
+        <div class="form-card max-w-4xl mx-auto">
+          <div class="flex items-center justify-between border-b pb-4 mb-6">
+            <div>
+              <span class="section-badge mb-1">Section 5 of 7</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 5 – Declaration</h2>
+              <p class="text-xs text-slate-500 mt-1">Review the legal undertaking of the Sindh Institute of Child Health &amp; Neonatology.</p>
+            </div>
+            <i class="fa-solid fa-scale-balanced text-3xl text-teal-700/30 hidden sm:block"></i>
+          </div>
+
+          <!-- Declaration Text Box -->
+          <div class="bg-amber-50/70 border-l-4 border-amber-600 p-5 rounded-r-xl mb-6">
+            <h3 class="font-bold text-amber-900 text-sm mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-circle-exclamation text-amber-700"></i> Official SICHN Applicant Undertaking
+            </h3>
+            <p class="text-slate-800 text-sm leading-relaxed italic">
+              "I hereby declare that all information provided in this application is true and correct to the best of my knowledge. I understand that any false or misleading information may result in rejection of my application. I authorize SICHN to verify my academic credentials and submitted documents."
+            </p>
+          </div>
+
+          <!-- Checkbox Confirmation -->
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl mb-6">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="declaration_agreed" class="mt-1 h-5 w-5 text-teal-700 rounded border-slate-300 focus:ring-teal-500">
+              <span class="text-sm font-semibold text-slate-800">
+                I agree and confirm that the information provided is correct and complete. <span class="req">*</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Digital Signature -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="digital_signature" class="form-label">Digital Signature (Applicant Full Name) <span class="req">*</span></label>
+              <input type="text" id="digital_signature" class="form-control font-serif text-lg tracking-wide" placeholder="Type your legal full name">
+              <div class="form-hint">Typing your legal name constitutes an electronic signature.</div>
+            </div>
+
+            <div>
+              <label class="form-label">Submission Date &amp; Timestamp</label>
+              <input type="text" class="form-control bg-slate-100 text-slate-600 font-mono text-sm" value="Automatically timestamped upon submission" readonly>
+            </div>
+          </div>
+
+          <!-- Wizard Actions -->
+          <div class="flex items-center justify-between mt-8 pt-4 border-t border-slate-100">
+            <button type="button" class="btn btn-secondary btn-prev-step">
+              <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+            <button type="button" class="btn btn-primary btn-next-step">
+              Next: Comprehensive Review <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6: FINAL REVIEW -->
+      <div id="step-6" class="wizard-section hidden">
+        <div class="form-card max-w-4xl mx-auto">
+          <div class="flex items-center justify-between border-b pb-4 mb-6">
+            <div>
+              <span class="section-badge mb-1">Section 6 of 7</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 6 – Final Submission &amp; Review</h2>
+              <p class="text-xs text-slate-500 mt-1">Please review all information and uploaded documents before submitting your application. Once submitted, your application will be forwarded to the PGME Department for review.</p>
+            </div>
+            <i class="fa-solid fa-clipboard-check text-3xl text-teal-700/30 hidden sm:block"></i>
+          </div>
+
+          <div class="space-y-6">
+            <!-- Review 1: Personal -->
+            <div class="border rounded-xl p-4 bg-white shadow-sm">
+              <div class="flex items-center justify-between border-b pb-2 mb-3">
+                <h3 class="font-bold text-teal-900 text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-user text-teal-700"></i> Personal Information
+                </h3>
+                <a href="#" class="text-xs text-teal-700 font-bold hover:underline btn-jump-step" data-step="1">Edit</a>
+              </div>
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                <div><span class="text-slate-500 block">Full Name:</span> <strong id="rev_full_name">-</strong></div>
+                <div><span class="text-slate-500 block">Father's Name:</span> <strong id="rev_father_name">-</strong></div>
+                <div><span class="text-slate-500 block">CNIC:</span> <strong id="rev_cnic" class="font-mono">-</strong></div>
+                <div><span class="text-slate-500 block">DOB / Gender:</span> <span><span id="rev_dob">-</span> (<span id="rev_gender">-</span>)</span></div>
+                <div><span class="text-slate-500 block">Mobile:</span> <strong id="rev_mobile" class="font-mono">-</strong></div>
+                <div><span class="text-slate-500 block">Email:</span> <strong id="rev_email">-</strong></div>
+                <div class="col-span-2"><span class="text-slate-500 block">Permanent Address:</span> <span id="rev_perm_address">-</span></div>
+                <div><span class="text-slate-500 block">Emergency Contact:</span> <span id="rev_emergency">-</span></div>
+              </div>
+            </div>
+
+            <!-- Review 2: Academic -->
+            <div class="border rounded-xl p-4 bg-white shadow-sm">
+              <div class="flex items-center justify-between border-b pb-2 mb-3">
+                <h3 class="font-bold text-teal-900 text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-graduation-cap text-teal-700"></i> Academic Information
+                </h3>
+                <a href="#" class="text-xs text-teal-700 font-bold hover:underline btn-jump-step" data-step="2">Edit</a>
+              </div>
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                <div><span class="text-slate-500 block">Qualification:</span> <strong id="rev_qualification">-</strong></div>
+                <div><span class="text-slate-500 block">Degree / Program:</span> <strong id="rev_degree">-</strong></div>
+                <div><span class="text-slate-500 block">Institute:</span> <strong id="rev_institute">-</strong></div>
+                <div><span class="text-slate-500 block">Years:</span> <span id="rev_duration">-</span></div>
+                <div><span class="text-slate-500 block">Marks / CGPA:</span> <strong id="rev_marks" class="text-teal-800 font-bold">-</strong></div>
+                <div><span class="text-slate-500 block">Currently Enrolled:</span> <span id="rev_enrolled">-</span></div>
+              </div>
+            </div>
+
+            <!-- Review 3: Internship -->
+            <div class="border rounded-xl p-4 bg-white shadow-sm">
+              <div class="flex items-center justify-between border-b pb-2 mb-3">
+                <h3 class="font-bold text-teal-900 text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-stethoscope text-teal-700"></i> Internship Preferences
+                </h3>
+                <a href="#" class="text-xs text-teal-700 font-bold hover:underline btn-jump-step" data-step="3">Edit</a>
+              </div>
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                <div><span class="text-slate-500 block">Category:</span> <strong id="rev_category">-</strong></div>
+                <div><span class="text-slate-500 block">Department:</span> <strong id="rev_dept" class="text-teal-900">-</strong></div>
+                <div><span class="text-slate-500 block">Hospital Location:</span> <strong id="rev_location">-</strong></div>
+                <div><span class="text-slate-500 block">Duration:</span> <span id="rev_intern_duration">-</span></div>
+                <div><span class="text-slate-500 block">Starting Date:</span> <span id="rev_start_date">-</span></div>
+                <div><span class="text-slate-500 block">Prior Internship:</span> <span id="rev_prev_intern">-</span></div>
+                <div class="col-span-3 mt-2 bg-slate-50 p-2.5 rounded-lg border">
+                  <span class="text-slate-500 block font-semibold mb-1">Why do you want to join SICHN?</span>
+                  <p id="rev_why_join" class="text-slate-800 italic">-</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 4: Documents -->
+            <div class="border rounded-xl p-4 bg-white shadow-sm">
+              <div class="flex items-center justify-between border-b pb-2 mb-3">
+                <h3 class="font-bold text-teal-900 text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-file-pdf text-teal-700"></i> Uploaded Documents
+                </h3>
+                <a href="#" class="text-xs text-teal-700 font-bold hover:underline btn-jump-step" data-step="4">Edit</a>
+              </div>
+              <div id="rev_documents_list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+
+            <!-- Review 5: Declaration -->
+            <div class="border rounded-xl p-4 bg-emerald-50/50 border-emerald-200 text-xs">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-slate-500 block">Electronic Signature:</span>
+                  <strong id="rev_signature" class="font-serif text-sm text-teal-950">-</strong>
+                </div>
+                <div class="text-right">
+                  <span class="text-slate-500 block">Date of Declaration:</span>
+                  <strong id="rev_sig_date">-</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wizard Actions -->
+          <div class="flex items-center justify-between mt-8 pt-4 border-t border-slate-100">
+            <button type="button" class="btn btn-secondary btn-prev-step">
+              <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+            <button type="button" id="btn-final-submit" class="btn btn-primary px-8 py-3.5 text-base shadow-lg">
+              <i class="fa-solid fa-paper-plane"></i> Submit Application to PGME
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7: SUBMISSION SUCCESS & PRINTABLE SLIP -->
+      <div id="step-7" class="wizard-section hidden">
+        <div class="max-w-4xl mx-auto">
+          <!-- Success Alert -->
+          <div class="bg-emerald-600 text-white p-6 rounded-2xl shadow-lg mb-8 text-center no-print">
+            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+              <i class="fa-solid fa-check text-3xl text-white"></i>
+            </div>
+            <h2 class="text-2xl font-bold mb-1">Application Submitted Successfully!</h2>
+            <p class="text-emerald-100 text-sm max-w-xl mx-auto">
+              Your internship application has been officially logged in the SICHN Postgraduate Medical Education (PGME) registry.
+            </p>
+            <div class="mt-4 inline-block bg-white text-teal-900 font-mono text-lg font-extrabold px-6 py-2 rounded-xl shadow">
+              Tracking ID: <span id="success_tracking_id">SICHN-2026-XXXXX</span>
+            </div>
+            <div class="mt-4 flex flex-wrap justify-center gap-3">
+              <button id="btn-print-slip" class="btn btn-gold btn-sm px-4 py-2 font-bold shadow">
+                <i class="fa-solid fa-print"></i> Print Official Application Slip
+              </button>
+              <button onclick="window.location.hash='#track'; location.reload();" class="btn btn-secondary btn-sm px-4 py-2 font-bold">
+                <i class="fa-solid fa-magnifying-glass"></i> Track Status
+              </button>
+            </div>
+          </div>
+
+          <!-- OFFICIAL PRINTABLE SICHN APPLICATION SLIP -->
+          <div class="slip-container" id="printable-slip">
+            <!-- Header -->
+            <div class="slip-header flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <img src="/assets/logo.png" alt="SICHN Crest" class="h-16 w-auto">
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="qr-code-box">
+                  <i class="fa-solid fa-qrcode text-4xl text-teal-900 mb-1"></i>
+                  <span class="text-[9px] font-mono text-teal-800 font-bold uppercase">Official Slip</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Title & Barcode -->
+            <div class="flex items-center justify-between border-b pb-3 mb-4">
+              <div>
+                <h3 class="text-base font-extrabold text-teal-900 uppercase tracking-wide">
+                  Candidate Application Acknowledgement Slip
+                </h3>
+                <span class="text-xs text-slate-500">Postgraduate Medical Education (PGME) Department • Winter/Spring 2026</span>
+              </div>
+              <div class="text-right">
+                <div class="barcode-strip"></div>
+                <div class="text-[10px] font-mono font-bold text-slate-700" id="slip_barcode_id">SICHN-2026-XXXXX</div>
+              </div>
+            </div>
+
+            <!-- Candidate Details Table -->
+            <table class="slip-table">
+              <tbody>
+                <tr>
+                  <th>Application Tracking ID</th>
+                  <td class="font-mono font-bold text-teal-800 text-base" id="slip_tracking_id">-</td>
+                  <th>Submission Timestamp</th>
+                  <td class="text-xs font-mono" id="slip_timestamp">-</td>
+                </tr>
+                <tr>
+                  <th>Applicant Full Name</th>
+                  <td class="font-bold" id="slip_full_name">-</td>
+                  <th>Father's Name</th>
+                  <td id="slip_father_name">-</td>
+                </tr>
+                <tr>
+                  <th>CNIC / B-Form Number</th>
+                  <td class="font-mono" id="slip_cnic">-</td>
+                  <th>Internship Category</th>
+                  <td class="font-semibold text-teal-800" id="slip_category">-</td>
+                </tr>
+                <tr>
+                  <th>Preferred Department</th>
+                  <td class="font-bold text-slate-800" id="slip_dept">-</td>
+                  <th>Hospital Location</th>
+                  <td id="slip_location">-</td>
+                </tr>
+                <tr>
+                  <th>Academic Qualification</th>
+                  <td id="slip_degree">-</td>
+                  <th>University / Institute</th>
+                  <td id="slip_university">-</td>
+                </tr>
+                <tr>
+                  <th>Requested Duration</th>
+                  <td id="slip_duration">-</td>
+                  <th>Current Application Status</th>
+                  <td><span class="badge-status badge-pending">Pending Review</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Instructions for Candidate -->
+            <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg mb-6 text-xs text-slate-700">
+              <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-info text-teal-700"></i> Next Steps &amp; Selection Instructions:
+              </h4>
+              <ol class="list-decimal list-inside space-y-1 text-slate-600">
+                <li>Keep this Tracking ID confidential. You will need it to track your application on the portal.</li>
+                <li>The PGME Selection Board will verify all submitted documents against university registries.</li>
+                <li>Shortlisted applicants will receive interview/test invitations via SMS and email.</li>
+                <li>For queries, email <strong>pgme@sichn.gov.pk</strong> quoting your Tracking ID in the subject.</li>
+              </ol>
+            </div>
+
+            <!-- Signature & Seal Blocks -->
+            <div class="grid grid-cols-2 gap-8 pt-8 border-t border-slate-200 text-xs">
+              <div class="text-center">
+                <div class="font-serif italic text-base border-b border-slate-400 pb-1 mx-8 text-slate-800" id="slip_signature">-</div>
+                <div class="font-bold text-slate-600 mt-1">Applicant's Electronic Signature</div>
+              </div>
+              <div class="text-center">
+                <div class="border-b border-slate-400 pb-1 mx-8 font-serif font-bold text-teal-900">
+                  Director PGME
+                </div>
+                <div class="font-bold text-slate-600 mt-1">Sindh Institute of Child Health &amp; Neonatology</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VIEW 2: TRACK APPLICATION STATUS -->
+    <div id="view-track" class="hidden">
+      <div class="max-w-3xl mx-auto">
+        <div class="form-card">
+          <div class="text-center max-w-lg mx-auto mb-6">
+            <div class="w-12 h-12 bg-teal-100 text-teal-800 rounded-full flex items-center justify-center mx-auto mb-2 text-xl">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800">Track Internship Application</h2>
+            <p class="text-xs text-slate-500 mt-1">Enter your SICHN Tracking ID and your CNIC or Mobile number to check real-time review status.</p>
+          </div>
+
+          <form id="track-form" class="space-y-4">
+            <div>
+              <label for="track_id_input" class="form-label">SICHN Tracking ID <span class="req">*</span></label>
+              <input type="text" id="track_id_input" class="form-control font-mono font-bold text-teal-800" placeholder="e.g. SICHN-2026-10492" required>
+            </div>
+
+            <div>
+              <label for="track_ver_input" class="form-label">Verification (CNIC / Mobile / Email) <span class="req">*</span></label>
+              <input type="text" id="track_ver_input" class="form-control" placeholder="CNIC without dashes or registered mobile number" required>
+            </div>
+
+            <button type="submit" id="btn-track-submit" class="btn btn-primary w-full py-3">
+              <i class="fa-solid fa-magnifying-glass"></i> Track Status
+            </button>
+          </form>
+
+          <!-- Dynamic Tracking Results -->
+          <div id="track-results" class="hidden mt-8 pt-6 border-t border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs text-slate-400 block font-mono" id="trk-id">SICHN-2026-XXXXX</span>
+                <h3 class="text-lg font-bold text-slate-800" id="trk-name">Dr. Candidate Name</h3>
+                <span class="text-xs text-slate-500">Father's Name: <span id="trk-father">-</span> | CNIC: <span id="trk-cnic" class="font-mono">-</span></span>
+              </div>
+              <div>
+                <span id="trk-status-badge" class="badge-status badge-pending">Pending Review</span>
+              </div>
+            </div>
+
+            <!-- Interview Call Alert (if scheduled) -->
+            <div id="trk-interview-box" class="hidden mb-5 bg-teal-50 border-l-4 border-teal-600 p-4 rounded-r-lg">
+              <h4 class="font-bold text-teal-900 text-sm flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-calendar-check text-teal-700"></i> Interview Scheduled
+              </h4>
+              <p class="text-xs text-teal-800">
+                You have been shortlisted! Interview Date: <strong id="trk-interview-time">-</strong>. Venue: <strong id="trk-interview-venue">-</strong>. Please bring your original documents.
+              </p>
+            </div>
+
+            <!-- Details Summary -->
+            <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs mb-5">
+              <div><span class="text-slate-500">Category:</span> <strong id="trk-category">-</strong></div>
+              <div><span class="text-slate-500">Department:</span> <strong id="trk-dept" class="text-teal-800">-</strong></div>
+              <div><span class="text-slate-500">Hospital:</span> <strong id="trk-location">-</strong></div>
+              <div><span class="text-slate-500">Remarks:</span> <span id="trk-remarks" class="italic text-slate-700">-</span></div>
+            </div>
+
+            <!-- Timeline -->
+            <h4 class="font-bold text-slate-800 text-sm mb-3">Application Progress History</h4>
+            <div id="trk-timeline-list" class="timeline">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: INSTRUCTIONS & GUIDELINES -->
+    <div id="view-guide" class="hidden">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="form-card">
+          <h2 class="text-2xl font-bold text-slate-800 mb-2">PGME Internship Handbook &amp; Guidelines</h2>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6">
+            The Sindh Institute of Child Health &amp; Neonatology (SICHN) is an autonomous government institution dedicated to excellence in pediatric and neonatal healthcare, medical education, and biomedical research across Sindh.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-700">
+            <div class="p-4 bg-teal-50/50 rounded-xl border border-teal-200">
+              <h3 class="font-bold text-teal-900 text-sm mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-user-graduate text-teal-700"></i> 1. Medical Candidates (MBBS)
+              </h3>
+              <p class="leading-relaxed">
+                Eligible students include 4th/final year medical students and fresh MBBS graduates seeking house-officership or observerships in NICU, PICU, Pediatric Emergency, Pediatric Cardiology, or General Pediatrics.
+              </p>
+            </div>
+
+            <div class="p-4 bg-teal-50/50 rounded-xl border border-teal-200">
+              <h3 class="font-bold text-teal-900 text-sm mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-user-nurse text-teal-700"></i> 2. Nursing Students &amp; Graduates
+              </h3>
+              <p class="leading-relaxed">
+                Registered nurses and BSN students receive hands-on bedside training in neonatal intensive therapy, ventilator care, and emergency pediatric triage under experienced pediatric nurse leaders.
+              </p>
+            </div>
+
+            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+              <h3 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-microscope text-teal-700"></i> 3. Allied Health Sciences
+              </h3>
+              <p class="leading-relaxed">
+                Positions in Clinical Pathology, Molecular Biology, Diagnostic Radiology, Doctor of Physical Therapy (Pediatric Rehab), Clinical Pharmacy, and Respiratory Therapy.
+              </p>
+            </div>
+
+            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+              <h3 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-chart-line text-teal-700"></i> 4. Research &amp; Administration
+              </h3>
+              <p class="leading-relaxed">
+                Opportunities in Clinical Epidemiology, Child Health Public Health Surveillance, Hospital Administration, Health Informatics (Telemedicine/EHR), and Hospital Quality.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Institutional Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-10 px-4 sm:px-8 border-t-4 border-teal-700 mt-12 text-xs">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 text-white font-bold text-base mb-2">
+          <i class="fa-solid fa-hospital text-teal-400"></i> SINDH INSTITUTE OF CHILD HEALTH &amp; NEONATOLOGY
+        </div>
+        <p class="text-slate-400 leading-relaxed text-xs mb-3">
+          SICHN is a premier autonomous public sector pediatric institute established by the Government of Sindh to advance neonatal survival and pediatric healthcare.
+        </p>
+        <div class="text-slate-400">
+          <strong>PGME Secretariat:</strong> 2nd Floor, SICHN Main Complex, Plot 39/1, Sector 23, Korangi Industrial Area, Karachi, Pakistan.
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold mb-3 uppercase tracking-wider text-xs">Quick Links</h4>
+        <ul class="space-y-1.5 text-slate-400">
+          <li><a href="#" class="hover:text-teal-300" onclick="document.getElementById('nav-apply-tab').click(); return false;">Apply Online</a></li>
+          <li><a href="#" class="hover:text-teal-300" onclick="document.getElementById('nav-track-tab').click(); return false;">Track Application</a></li>
+          <li><a href="#" class="hover:text-teal-300" onclick="document.getElementById('nav-guide-tab').click(); return false;">Guidelines &amp; FAQ</a></li>
+          <li><a href="/admin.html" class="hover:text-teal-300">PGME Staff Portal</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold mb-3 uppercase tracking-wider text-xs">Support &amp; Verification</h4>
+        <p class="text-slate-400 mb-2">For application verification or inquiries regarding the internship process:</p>
+        <p class="text-teal-400 font-semibold"><i class="fa-solid fa-envelope mr-1"></i> pgme@sichn.gov.pk</p>
+        <p class="text-teal-400 font-semibold"><i class="fa-solid fa-phone mr-1"></i> +92-21-000000</p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto border-t border-slate-800 mt-8 pt-4 flex flex-wrap justify-between items-center text-slate-500 text-[11px]">
+      <div>
+        &copy; 2026 Sindh Institute of Child Health &amp; Neonatology (SICHN). All Rights Reserved.
+      </div>
+      <div>
+        Accredited by CPSP &bull; PM&amp;DC Recognized &bull; Government of Sindh
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tab Switching Handler Script -->
+  <script>
+    document.getElementById('nav-apply-tab')?.addEventListener('click', () => {
+      document.getElementById('view-apply').classList.remove('hidden');
+      document.getElementById('view-track').classList.add('hidden');
+      document.getElementById('view-guide').classList.add('hidden');
+      document.getElementById('hero-section').classList.remove('hidden');
+      document.getElementById('nav-apply-tab').className = 'px-4 py-2 text-sm font-bold rounded-lg bg-teal-800 text-white shadow-sm hover:bg-teal-900 transition flex items-center gap-2';
+      document.getElementById('nav-track-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition flex items-center gap-2';
+      document.getElementById('nav-guide-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition hidden md:flex items-center gap-2';
+    });
+
+    document.getElementById('nav-track-tab')?.addEventListener('click', () => {
+      document.getElementById('view-apply').classList.add('hidden');
+      document.getElementById('view-track').classList.remove('hidden');
+      document.getElementById('view-guide').classList.add('hidden');
+      document.getElementById('hero-section').classList.add('hidden');
+      document.getElementById('nav-track-tab').className = 'px-4 py-2 text-sm font-bold rounded-lg bg-teal-800 text-white shadow-sm hover:bg-teal-900 transition flex items-center gap-2';
+      document.getElementById('nav-apply-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition flex items-center gap-2';
+      document.getElementById('nav-guide-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition hidden md:flex items-center gap-2';
+    });
+
+    document.getElementById('nav-guide-tab')?.addEventListener('click', () => {
+      document.getElementById('view-apply').classList.add('hidden');
+      document.getElementById('view-track').classList.add('hidden');
+      document.getElementById('view-guide').classList.remove('hidden');
+      document.getElementById('hero-section').classList.add('hidden');
+      document.getElementById('nav-guide-tab').className = 'px-4 py-2 text-sm font-bold rounded-lg bg-teal-800 text-white shadow-sm hover:bg-teal-900 transition hidden md:flex items-center gap-2';
+      document.getElementById('nav-apply-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition flex items-center gap-2';
+      document.getElementById('nav-track-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition flex items-center gap-2';
+    });
+  </script>
+
+  <!-- Application Logic -->
+  <script src="/js/app.js"></script>
+</body>
+</html>

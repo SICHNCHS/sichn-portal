@@ -89,7 +89,75 @@ Open your browser at:
 
 ### Production Deployment Guide (Going Live)
 
-#### 1. Running as a Production Background Service with PM2
+#### 1. Deploying on Vercel (Recommended & 100% Configured)
+
+This repository includes `vercel.json` and `api/index.js` pre-configured.
+
+##### Method A: Deploy via GitHub (Simplest)
+1. Push this project to your GitHub account:
+   ```bash
+   # Create a new repository on GitHub (e.g. sichn-portal)
+   git remote add origin https://github.com/<your-username>/sichn-portal.git
+   git branch -M main
+   git push -u origin main
+   ```
+2. Go to [vercel.com](https://vercel.com) and log in.
+3. Click **"Add New..."** > **"Project"**.
+4. Import your **sichn-portal** repository.
+5. In the configuration screen:
+   - **Framework Preset**: Select **Other**.
+   - **Root Directory**: `./` (leave default).
+   - Leave Build and Output settings as default.
+6. Click **Deploy**!
+7. Vercel will give you a live URL like `https://sichn-portal.vercel.app` with instant global SSL!
+
+##### Method B: Deploy via Vercel CLI (Direct from Terminal)
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy directly
+vercel
+```
+
+---
+
+#### 2. Deploying on Netlify
+
+This repository includes `netlify.toml` and `netlify/functions/api.js` pre-configured.
+
+##### Method A: Deploy via GitHub
+1. Push this project to your GitHub account (same as above).
+2. Go to [netlify.com](https://netlify.com) and log in.
+3. Click **"Add new site"** > **"Import an existing project"**.
+4. Select **GitHub** and choose your repository.
+5. Netlify will auto-detect settings from `netlify.toml`:
+   - **Publish directory**: `public`
+   - **Functions directory**: `netlify/functions`
+6. Click **Deploy Site**!
+
+##### Method B: Deploy via Netlify CLI
+```bash
+# Install Netlify CLI
+npm i -g netlify-cli
+
+# Deploy site to production
+netlify deploy --prod
+```
+
+---
+
+#### 3. Understanding Serverless Data Persistence
+
+- **Instant Out-of-the-Box Demo**: On Vercel and Netlify, the application automatically runs in safe serverless mode using `/tmp` and pre-seeds the official database with demo candidates and the PGME director login (`pgme.admin@sichn.gov.pk` / `SichnAdmin2026!`).
+- **For Permanent Data on Serverless**:
+  Serverless containers (AWS Lambda / Vercel Functions / Netlify Functions) are stateless. For persistent submissions over months, you can either:
+  1. **Connect Turso (Free Serverless SQLite)**: Native libSQL/SQLite in the cloud with 9GB free storage.
+  2. **Or deploy to Render.com / Railway.app**: One-click deployment from GitHub where local SQLite files and candidate uploads persist permanently on disk without needing any external database configuration.
+
+---
+
+#### 4. Running as a Production Background Service with PM2 (Dedicated Server / VPS)
 ```bash
 # Install PM2 globally
 npm install -g pm2

@@ -389,6 +389,73 @@
     });
   }
 
+  function compressImageIfNeeded(file, maxDimension = 1200, quality = 0.8) {
+    return new Promise((resolve) => {
+      if (!file.type || !file.type.startsWith('image/')) {
+        return resolve(null);
+      }
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        let width = img.width;
+        let height = img.height;
+        if (width > maxDimension || height > maxDimension) {
+          if (width > height) {
+            height = Math.round((height * maxDimension) / width);
+            width = maxDimension;
+          } else {
+            width = Math.round((width * maxDimension) / height);
+            height = maxDimension;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        resolve(dataUrl);
+      };
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+  }
+
+  function updateFileDropzoneUI(key, fileName, sizeStr) {
+    const dropzone = document.getElementById(`dropzone-${key}`);
+    if (dropzone) {
+      dropzone.classList.add('has-file');
+      dropzone.style.borderColor = '#059669';
+    }
+
+    const previewContainer = document.getElementById(`preview-${key}`);
+    if (previewContainer) {
+      previewContainer.innerHTML = `
+        <div class="file-preview-badge">
+          <i class="fa-solid fa-file-circle-check text-emerald-600 text-lg"></i>
+          <span class="truncate max-w-xs font-semibold">${fileName}</span>
+          <span class="text-xs text-slate-500">(${sizeStr})</span>
+          <button type="button" class="ml-2 text-red-500 hover:text-red-700 remove-doc-btn" data-key="${key}" title="Remove file">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `;
+
+      previewContainer.querySelector('.remove-doc-btn').addEventListener('click', ev => {
+        ev.stopPropagation();
+        state.files[key] = null;
+        if (dropzone) {
+          dropzone.classList.remove('has-file');
+          dropzone.style.borderColor = '#94a3b8';
+        }
+        previewContainer.innerHTML = '';
+        const inp = document.getElementById(`file-${key}`);
+        if (inp) inp.value = '';
+      });
+    }
+  }
+
   function handleFileSelect(key, file) {
     // Validate file size (max 8MB)
     if (file.size > 8 * 1024 * 1024) {
@@ -403,43 +470,46 @@
       return;
     }
 
+    // If it's an image, optimize it before saving to stay under serverless payload limits
+    if (file.type.startsWith('image/')) {
+      compressImageIfNeeded(file).then(compressedData => {
+        if (compressedData) {
+          const estimatedSize = Math.round((compressedData.length * 3) / 4);
+          const sizeStr = (estimatedSize / 1024).toFixed(1) + ' KB';
+          state.files[key] = {
+            name: file.name,
+            size: sizeStr,
+            type: 'image/jpeg',
+            data: compressedData
+          };
+          updateFileDropzoneUI(key, file.name, sizeStr);
+          showToast(`Document "${file.name}" optimized and ready for submission.`, 'success');
+          saveDraft();
+          return;
+        }
+
+        // Fallback for images where canvas failed
+        readFileStandard(key, file);
+      });
+      return;
+    }
+
+    // For PDFs, read standard
+    readFileStandard(key, file);
+  }
+
+  function readFileStandard(key, file) {
     const reader = new FileReader();
     reader.onload = function (e) {
+      const sizeStr = (file.size / 1024).toFixed(1) + ' KB';
       state.files[key] = {
         name: file.name,
-        size: (file.size / 1024).toFixed(1) + ' KB',
+        size: sizeStr,
         type: file.type,
         data: e.target.result
       };
 
-      const dropzone = document.getElementById(`dropzone-${key}`);
-      dropzone.classList.add('has-file');
-      dropzone.style.borderColor = '#059669';
-
-      const previewContainer = document.getElementById(`preview-${key}`);
-      if (previewContainer) {
-        previewContainer.innerHTML = `
-          <div class="file-preview-badge">
-            <i class="fa-solid fa-file-pdf text-red-600 text-lg"></i>
-            <span class="truncate max-w-xs font-semibold">${file.name}</span>
-            <span class="text-xs text-slate-500">(${state.files[key].size})</span>
-            <button type="button" class="ml-2 text-red-500 hover:text-red-700 remove-doc-btn" data-key="${key}" title="Remove file">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-        `;
-
-        previewContainer.querySelector('.remove-doc-btn').addEventListener('click', ev => {
-          ev.stopPropagation();
-          state.files[key] = null;
-          dropzone.classList.remove('has-file');
-          dropzone.style.borderColor = '#94a3b8';
-          previewContainer.innerHTML = '';
-          const inp = document.getElementById(`file-${key}`);
-          if (inp) inp.value = '';
-        });
-      }
-
+      updateFileDropzoneUI(key, file.name, sizeStr);
       showToast(`Document "${file.name}" ready for submission.`, 'success');
       saveDraft();
     };
@@ -578,13 +648,32 @@
     };
 
     try {
+      const jsonPayload = JSON.stringify(payload);
+      const payloadSizeMB = (jsonPayload.length / (1024 * 1024)).toFixed(2);
+      if (payloadSizeMB > 4.2) {
+        throw new Error(`Total attached documents (${payloadSizeMB} MB) exceed the 4.5 MB serverless limit. Please compress your PDF files or upload smaller images.`);
+      }
+
       const response = await fetch('/api/applications', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: jsonPayload
       });
 
-      const result = await response.json();
+      const contentType = response.headers.get('content-type') || '';
+      let result;
+      if (contentType.includes('application/json')) {
+        result = await response.json();
+      } else {
+        const text = await response.text();
+        throw new Error(
+          response.status === 413
+            ? 'Uploaded files exceed serverless payload limit (4.5MB). Please upload smaller documents.'
+            : response.status === 404
+            ? 'API endpoint not found (404). Please ensure the backend is redeployed.'
+            : `Server returned HTTP ${response.status}: ${text.substring(0, 160)}`
+        );
+      }
 
       if (!response.ok) {
         throw new Error(result.error || 'Failed to submit application. Please review fields.');
@@ -632,7 +721,14 @@
     try {
       const url = `/api/applications/track?tracking_id=${encodeURIComponent(trackingId)}&verification=${encodeURIComponent(verification)}`;
       const res = await fetch(url);
-      const data = await res.json();
+      const ct = res.headers.get('content-type') || '';
+      let data;
+      if (ct.includes('application/json')) {
+        data = await res.json();
+      } else {
+        const text = await res.text();
+        throw new Error(`Server returned HTTP ${res.status}: ${text.substring(0, 140)}`);
+      }
 
       if (!res.ok) {
         throw new Error(data.error || 'Application not found.');

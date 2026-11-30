@@ -57,7 +57,14 @@
       logoutAdmin();
       throw new Error('Session expired. Please log in again.');
     }
-    const data = await res.json();
+    const ct = res.headers.get('content-type') || '';
+    let data;
+    if (ct.includes('application/json')) {
+      data = await res.json();
+    } else {
+      const text = await res.text();
+      throw new Error(`Server returned HTTP ${res.status}: ${text.substring(0, 140)}`);
+    }
     if (!res.ok) {
       throw new Error(data.error || 'Request failed.');
     }
@@ -93,7 +100,14 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
       });
-      const data = await res.json();
+      const ct = res.headers.get('content-type') || '';
+      let data;
+      if (ct.includes('application/json')) {
+        data = await res.json();
+      } else {
+        const text = await res.text();
+        throw new Error(`Server returned HTTP ${res.status}: ${text.substring(0, 140)}`);
+      }
       if (!res.ok) throw new Error(data.error || 'Invalid credentials.');
 
       adminState.token = data.token;

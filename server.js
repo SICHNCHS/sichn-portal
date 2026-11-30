@@ -155,9 +155,23 @@ function sendJson(res, statusCode, data) {
   res.end(JSON.stringify(data));
 }
 
-// Helper: parse JSON body (max 25MB)
+// Helper: parse JSON body (handles both standalone Node streams and serverless pre-parsed req.body)
 function parseJsonBody(req) {
   return new Promise((resolve, reject) => {
+    // If running in Vercel or other serverless environment where req.body is already parsed
+    if (req.body !== undefined && req.body !== null) {
+      if (typeof req.body === 'object') {
+        return resolve(req.body);
+      }
+      if (typeof req.body === 'string') {
+        try {
+          return resolve(req.body.trim() ? JSON.parse(req.body) : {});
+        } catch (e) {
+          return reject(new Error('Invalid JSON: ' + e.message));
+        }
+      }
+    }
+
     let body = '';
     req.on('data', chunk => {
       body += chunk;
@@ -255,7 +269,23 @@ const appHandler = async (req, res) => {
   }
 
   const parsedUrl = url.parse(req.url, true);
-  const pathname = parsedUrl.pathname;
+  let pathname = parsedUrl.pathname || '/';
+
+  // Normalize Vercel / serverless path if rewritten
+  if (req.headers && req.headers['x-matched-path']) {
+    pathname = req.headers['x-matched-path'].split('?')[0];
+  } else if (parsedUrl.query && parsedUrl.query.path) {
+    const subPath = Array.isArray(parsedUrl.query.path)
+      ? parsedUrl.query.path.join('/')
+      : parsedUrl.query.path;
+    pathname = '/api/' + subPath;
+  }
+
+  // Normalize trailing slashes
+  if (pathname.length > 1 && pathname.endsWith('/')) {
+    pathname = pathname.slice(0, -1);
+  }
+
   const method = req.method.toUpperCase();
 
   try {
@@ -363,8 +393,8 @@ const appHandler = async (req, res) => {
       const doc_transcript = saveBase64File('transcripts', docs.transcript, 'transcript');
       const doc_experience = saveBase64File('experience', docs.experience, 'experience');
 
-      const clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1';
-      const userAgent = req.headers['user-agent'] || 'Unknown';
+      const clientIp = (req.headers && req.headers['x-forwarded-for']) || (req.socket && req.socket.remoteAddress) || '127.0.0.1';
+      const userAgent = (req.headers && req.headers['user-agent']) || 'Unknown';
 
       const appRecord = db.createApplication({
         ...data,

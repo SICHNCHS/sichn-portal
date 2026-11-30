@@ -19,6 +19,6 @@
   "author": "SICHN PGME IT & Systems Development",
   "license": "UNLICENSED",
   "engines": {
-    "node": "22.x"
+    "node": ">=22.13.0"
   }
 }

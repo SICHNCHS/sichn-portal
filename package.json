@@ -1,24 +1,17 @@
 {
   "name": "sichn-internship-portal",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Sindh Institute of Child Health & Neonatology (SICHN) - PGME Online Internship Application Portal",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js",
-    "test": "node test/test_system.js"
+    "dev": "node --watch server.js"
   },
-  "keywords": [
-    "sichn",
-    "internship",
-    "sindh-health",
-    "medical-portal",
-    "pgme",
-    "neonatology"
-  ],
+  "keywords": ["sichn", "internship", "sindh-health", "medical-portal", "pgme", "neonatology"],
   "author": "SICHN PGME IT & Systems Development",
   "license": "UNLICENSED",
-  "engines": {
-    "node": ">=22.13.0"
+  "engines": { "node": ">=22.13.0" },
+  "dependencies": {
+    "pg": "^8.13.1"
   }
 }

@@ -143,6 +143,11 @@ async function runInit() {
       ip_address TEXT,
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS tracking_sequences (
+      year INTEGER PRIMARY KEY,
+      last_seq INTEGER NOT NULL DEFAULT 0
+    );
   `);
 
   await seedDefaultAdmin();
@@ -240,7 +245,7 @@ async function seedDemoApplications() {
 
   const demoCandidates = [
     {
-      tracking_id: 'SICHN-2026-10492',
+      tracking_id: 'SICHN-2026-000001',
       full_name: 'Dr. Ayesha Fatima Siddiqui',
       father_name: 'Muhammad Tariq Siddiqui',
       cnic: '42101-5829143-2', dob: '2000-04-12', gender: 'Female',
@@ -265,7 +270,7 @@ async function seedDemoApplications() {
       interview_venue: 'PGME Committee Room, 2nd Floor, SICHN Karachi'
     },
     {
-      tracking_id: 'SICHN-2026-20831',
+      tracking_id: 'SICHN-2026-000002',
       full_name: 'Bilal Ahmed Qureshi',
       father_name: 'Rasheed Ahmed Qureshi',
       cnic: '41303-9182734-1', dob: '2001-08-22', gender: 'Male',
@@ -289,7 +294,7 @@ async function seedDemoApplications() {
       interview_date: '', interview_venue: ''
     },
     {
-      tracking_id: 'SICHN-2026-38419',
+      tracking_id: 'SICHN-2026-000003',
       full_name: 'Zainab Bano Soomro',
       father_name: 'Altaf Hussain Soomro',
       cnic: '45504-2039485-6', dob: '2002-01-15', gender: 'Female',
@@ -313,7 +318,7 @@ async function seedDemoApplications() {
       interview_date: '2026-02-20', interview_venue: 'Virtual Selection Panel via Zoom'
     },
     {
-      tracking_id: 'SICHN-2026-49120',
+      tracking_id: 'SICHN-2026-000004',
       full_name: 'Hamza Farooq Memon',
       father_name: 'Farooq Ahmed Memon',
       cnic: '42201-7654321-5', dob: '2001-11-05', gender: 'Male',
@@ -396,15 +401,41 @@ async function seedDemoApplications() {
 // ---------------------------------------------------------------------------
 // Utilities
 // ---------------------------------------------------------------------------
-async function generateTrackingId() {
-  const year = new Date().getFullYear();
-  for (let i = 0; i < 10; i++) {
-    const num = Math.floor(10000 + Math.random() * 90000);
-    const trackingId = `SICHN-${year}-${num}`;
-    const exists = await pool.query('SELECT id FROM applications WHERE tracking_id = $1', [trackingId]);
-    if (exists.rowCount === 0) return trackingId;
-  }
-  throw new Error('Could not generate unique tracking ID');
+function formatTrackingId(year, seq) {
+  return `SICHN-${year}-${String(seq).padStart(6, '0')}`;
+}
+
+// Generates serial yearly tracking ID: SICHN-YYYY-000001, SICHN-YYYY-000002, ...
+// Uses an atomic PostgreSQL sequence table so concurrent submissions stay strictly serial.
+async function generateTrackingId(targetYear = new Date().getFullYear()) {
+  const year = Number(targetYear) || new Date().getFullYear();
+  const serialRegex = `^SICHN-${year}-[0-9]{6,}$`;
+
+  const res = await pool.query(
+    `INSERT INTO tracking_sequences (year, last_seq)
+     VALUES (
+       $1,
+       COALESCE(
+         (SELECT MAX(CAST(SUBSTRING(tracking_id FROM '[0-9]+$') AS INTEGER))
+          FROM applications WHERE tracking_id ~ $2),
+         0
+       ) + 1
+     )
+     ON CONFLICT (year) DO UPDATE
+       SET last_seq = GREATEST(
+         tracking_sequences.last_seq + 1,
+         COALESCE(
+           (SELECT MAX(CAST(SUBSTRING(tracking_id FROM '[0-9]+$') AS INTEGER))
+            FROM applications WHERE tracking_id ~ $2),
+           0
+         ) + 1
+       )
+     RETURNING last_seq`,
+    [year, serialRegex]
+  );
+
+  const seq = res.rows[0].last_seq;
+  return formatTrackingId(year, seq);
 }
 
 // Columns to expose in list view (excludes potentially huge base64 doc payloads)
@@ -420,46 +451,59 @@ const LIST_COLUMNS = `
 // CRUD / query layer
 // ---------------------------------------------------------------------------
 async function createApplication(data) {
-  const tracking_id = await generateTrackingId();
   const access_token = crypto.randomBytes(16).toString('hex');
   const now = new Date().toISOString();
 
-  const ins = await pool.query(
-    `INSERT INTO applications (
-      tracking_id, access_token, full_name, father_name, cnic, dob, gender, mobile, email,
-      permanent_address, current_address, emergency_contact, emergency_relation,
-      qualification, degree_name, institute_name, institute_city, year_admission, year_completion,
-      marks_cgpa, is_enrolled, current_year, category, preferred_department, preferred_location,
-      preferred_duration, preferred_start_date, has_previous_internship, previous_internship_details,
-      why_join, doc_cnic, doc_resume, doc_photo, doc_enrollment, doc_transcript, doc_experience,
-      declaration_agreed, digital_signature, submitted_at, ip_address, user_agent, updated_at
-    ) VALUES (
-      $1,$2,$3,$4,$5,$6,$7,$8,$9,
-      $10,$11,$12,$13,
-      $14,$15,$16,$17,$18,$19,
-      $20,$21,$22,$23,$24,$25,
-      $26,$27,$28,$29,
-      $30,$31,$32,$33,$34,$35,$36,
-      $37,$38,$39,$40,$41,$42
-    ) RETURNING id`,
-    [
-      tracking_id, access_token,
-      data.full_name, data.father_name, data.cnic, data.dob, data.gender, data.mobile, data.email,
-      data.permanent_address, data.current_address, data.emergency_contact,
-      data.emergency_relation || 'Parent/Guardian',
-      data.qualification, data.degree_name, data.institute_name, data.institute_city,
-      Number(data.year_admission) || 2024, Number(data.year_completion) || 2026,
-      data.marks_cgpa, data.is_enrolled, data.current_year || '',
-      data.category, data.preferred_department, data.preferred_location,
-      data.preferred_duration, data.preferred_start_date,
-      data.has_previous_internship, data.previous_internship_details || '',
-      data.why_join,
-      data.doc_cnic || null, data.doc_resume || null, data.doc_photo || null,
-      data.doc_enrollment || null, data.doc_transcript || null, data.doc_experience || null,
-      data.declaration_agreed ? 1 : 0, data.digital_signature,
-      now, data.ip_address || '', data.user_agent || '', now
-    ]
-  );
+  let tracking_id;
+  let ins;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    tracking_id = await generateTrackingId();
+    try {
+      ins = await pool.query(
+        `INSERT INTO applications (
+          tracking_id, access_token, full_name, father_name, cnic, dob, gender, mobile, email,
+          permanent_address, current_address, emergency_contact, emergency_relation,
+          qualification, degree_name, institute_name, institute_city, year_admission, year_completion,
+          marks_cgpa, is_enrolled, current_year, category, preferred_department, preferred_location,
+          preferred_duration, preferred_start_date, has_previous_internship, previous_internship_details,
+          why_join, doc_cnic, doc_resume, doc_photo, doc_enrollment, doc_transcript, doc_experience,
+          declaration_agreed, digital_signature, submitted_at, ip_address, user_agent, updated_at
+        ) VALUES (
+          $1,$2,$3,$4,$5,$6,$7,$8,$9,
+          $10,$11,$12,$13,
+          $14,$15,$16,$17,$18,$19,
+          $20,$21,$22,$23,$24,$25,
+          $26,$27,$28,$29,
+          $30,$31,$32,$33,$34,$35,$36,
+          $37,$38,$39,$40,$41,$42
+        ) RETURNING id`,
+        [
+          tracking_id, access_token,
+          data.full_name, data.father_name, data.cnic, data.dob, data.gender, data.mobile, data.email,
+          data.permanent_address, data.current_address, data.emergency_contact,
+          data.emergency_relation || 'Parent/Guardian',
+          data.qualification, data.degree_name, data.institute_name, data.institute_city,
+          Number(data.year_admission) || 2024, Number(data.year_completion) || 2026,
+          data.marks_cgpa, data.is_enrolled, data.current_year || '',
+          data.category, data.preferred_department, data.preferred_location,
+          data.preferred_duration, data.preferred_start_date,
+          data.has_previous_internship, data.previous_internship_details || '',
+          data.why_join,
+          data.doc_cnic || null, data.doc_resume || null, data.doc_photo || null,
+          data.doc_enrollment || null, data.doc_transcript || null, data.doc_experience || null,
+          data.declaration_agreed ? 1 : 0, data.digital_signature,
+          now, data.ip_address || '', data.user_agent || '', now
+        ]
+      );
+      break;
+    } catch (err) {
+      // Retry only if tracking_id collided (23505 on tracking_id)
+      if (err.code === '23505' && String(err.detail || err.constraint || '').includes('tracking') && attempt < 4) {
+        continue;
+      }
+      throw err;
+    }
+  }
 
   const appId = ins.rows[0].id;
 
@@ -474,7 +518,7 @@ async function createApplication(data) {
 }
 
 async function getApplicationByTracking(trackingId, cnicOrMobile = null) {
-  let sql = 'SELECT * FROM applications WHERE tracking_id = $1';
+  let sql = 'SELECT * FROM applications WHERE UPPER(tracking_id) = UPPER($1)';
   const params = [trackingId.trim()];
   if (cnicOrMobile) {
     const clean = cnicOrMobile.replace(/[^0-9]/g, '');
@@ -653,6 +697,7 @@ module.exports = {
   verifyPassword,
   generateToken,
   verifyToken,
+  formatTrackingId,
   generateTrackingId,
   createApplication,
   getApplicationByTracking,

@@ -7,12 +7,17 @@ const origLoad = Module._load;
 const adminSalt = '00112233445566778899aabbccddeeff';
 const adminHash = crypto.pbkdf2Sync('SichnAdmin2026!', adminSalt, 100000, 64, 'sha512').toString('hex');
 
+let mockSeq = 0;
 Module._load = function (request, parent, isMain) {
   if (request === 'pg') {
     return {
       Pool: class MockPool {
         on() {}
         async query(sql) {
+          if (sql.includes('INSERT INTO tracking_sequences')) {
+            mockSeq += 1;
+            return { rows: [{ last_seq: mockSeq }], rowCount: 1 };
+          }
           if (sql.includes('COUNT(*)::int AS cnt')) return { rows: [{ cnt: 1 }], rowCount: 1 };
           if (sql.includes('FROM admins')) {
             return {
@@ -118,10 +123,17 @@ function runMockRequest(reqOpts) {
   const t5Pass = r5._statusCode === 404 && (r5._headers['Content-Type'] || '').includes('application/json');
   console.log('[TEST 5] Unknown /api/* returns JSON 404 (never HTML 200):', t5Pass ? 'PASS' : 'FAIL');
 
-  const allPass = (verifiedInInstanceB && verifiedInInstanceB.username === 'pgme.admin') &&
-    typeof vercelHandler === 'function' && t3Pass && t4Pass && t5Pass;
+  // 6. Verify sequential 6-digit tracking ID generation: SICHN-YYYY-000001, SICHN-YYYY-000002
+  const year = new Date().getFullYear();
+  const tid1 = await dbA.generateTrackingId();
+  const tid2 = await dbA.generateTrackingId();
+  const t6Pass = tid1 === `SICHN-${year}-000001` && tid2 === `SICHN-${year}-000002`;
+  console.log('[TEST 6] Sequential tracking ID (SICHN-YYYY-000001..000002):', t6Pass ? 'PASS' : 'FAIL', `(${tid1}, ${tid2})`);
 
-  console.log(allPass ? '\n--- ALL SERVERLESS TESTS VERIFIED (5/5) ---' : '\n--- SOME TESTS FAILED ---');
+  const allPass = (verifiedInInstanceB && verifiedInInstanceB.username === 'pgme.admin') &&
+    typeof vercelHandler === 'function' && t3Pass && t4Pass && t5Pass && t6Pass;
+
+  console.log(allPass ? '\n--- ALL SERVERLESS TESTS VERIFIED (6/6) ---' : '\n--- SOME TESTS FAILED ---');
   process.exit(allPass ? 0 : 1);
 })().catch(err => {
   console.error('Test suite error:', err);

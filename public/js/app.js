@@ -23,7 +23,7 @@
     trackingData: null
   };
 
-  // Toast Notification Helper
+  // Toast Notification Helper (XSS-safe text rendering)
   function showToast(message, type = 'info') {
     const container = document.getElementById('toast-container');
     if (!container) return;
@@ -31,7 +31,12 @@
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
     const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-triangle-exclamation' : 'fa-circle-info';
-    toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+    const iconEl = document.createElement('i');
+    iconEl.className = `fa-solid ${icon}`;
+    const spanEl = document.createElement('span');
+    spanEl.textContent = String(message || '');
+    toast.appendChild(iconEl);
+    toast.appendChild(spanEl);
     container.appendChild(toast);
 
     setTimeout(() => {
@@ -338,14 +343,14 @@
       for (const [key, label] of Object.entries(docLabels)) {
         const file = state.files[key];
         const item = document.createElement('div');
-        item.className = 'flex items-center justify-between p-2.5 bg-slate-50 border rounded-lg text-sm';
+        item.className = 'flex items-center justify-between p-2.5 bg-[#f4faf6] border border-[#d6e7dd] rounded-lg text-sm';
         item.innerHTML = `
           <div class="flex items-center gap-2">
-            <i class="fa-solid ${file ? 'fa-file-circle-check text-teal-700' : 'fa-circle-xmark text-slate-400'}"></i>
-            <span class="font-medium text-slate-800">${label}</span>
+            <i class="fa-solid ${file ? 'fa-file-circle-check text-[#00A651]' : 'fa-circle-xmark text-slate-400'}"></i>
+            <span class="font-medium text-[#0f2419]">${label}</span>
           </div>
           <div>
-            ${file ? `<span class="text-xs bg-teal-100 text-teal-800 px-2 py-0.5 rounded font-mono">${file.name}</span>` : `<span class="text-xs text-slate-400 italic">Not Attached</span>`}
+            ${file ? `<span class="text-xs bg-[#e6f7ee] text-[#006b34] border border-[#a7e3c3] px-2 py-0.5 rounded font-mono">${file.name}</span>` : `<span class="text-xs text-slate-400 italic">Not Attached</span>`}
           </div>
         `;
         docsContainer.appendChild(item);
@@ -426,14 +431,14 @@
     const dropzone = document.getElementById(`dropzone-${key}`);
     if (dropzone) {
       dropzone.classList.add('has-file');
-      dropzone.style.borderColor = '#059669';
+      dropzone.style.borderColor = '#00A651';
     }
 
     const previewContainer = document.getElementById(`preview-${key}`);
     if (previewContainer) {
       previewContainer.innerHTML = `
         <div class="file-preview-badge">
-          <i class="fa-solid fa-file-circle-check text-emerald-600 text-lg"></i>
+          <i class="fa-solid fa-file-circle-check text-[#00A651] text-lg"></i>
           <span class="truncate max-w-xs font-semibold">${fileName}</span>
           <span class="text-xs text-slate-500">(${sizeStr})</span>
           <button type="button" class="ml-2 text-red-500 hover:text-red-700 remove-doc-btn" data-key="${key}" title="Remove file">
@@ -586,6 +591,10 @@
             if (draft.fields.has_previous_internship === 'Yes') {
               const cont = document.getElementById('prev_intern_container');
               if (cont) cont.classList.remove('hidden');
+            }
+            if (draft.fields.is_enrolled === 'Yes') {
+              const cyCont = document.getElementById('current_year_container');
+              if (cyCont) cyCont.classList.remove('hidden');
             }
             restoreBanner.classList.add('hidden');
             showToast('Draft restored successfully.', 'success');
@@ -932,7 +941,7 @@
         if (chars < 20) {
           whyJoinCounter.className = 'text-xs text-red-500 font-semibold';
         } else {
-          whyJoinCounter.className = 'text-xs text-teal-700 font-medium';
+          whyJoinCounter.className = 'text-xs text-[#008741] font-medium';
         }
       });
     }

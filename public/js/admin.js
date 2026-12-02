@@ -12,6 +12,7 @@
     applications: [],
     currentPage: 1,
     totalPages: 1,
+    isLoggingOut: false,
     currentFilters: {
       search: '',
       status: 'All',
@@ -22,7 +23,16 @@
     activeApplication: null
   };
 
-  // Toast Helper
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // Toast Helper (XSS-safe text rendering)
   function showAdminToast(message, type = 'info') {
     const container = document.getElementById('toast-container');
     if (!container) return;
@@ -30,7 +40,12 @@
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
     const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-triangle-exclamation' : 'fa-circle-info';
-    toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+    const iconEl = document.createElement('i');
+    iconEl.className = `fa-solid ${icon}`;
+    const spanEl = document.createElement('span');
+    spanEl.textContent = String(message || '');
+    toast.appendChild(iconEl);
+    toast.appendChild(spanEl);
     container.appendChild(toast);
 
     setTimeout(() => {
@@ -38,7 +53,7 @@
       toast.style.transform = 'translateX(100%)';
       toast.style.transition = 'all 0.3s ease';
       setTimeout(() => toast.remove(), 300);
-    }, 4000);
+    }, 4500);
   }
 
   // API Call Wrapper with Authorization
@@ -52,9 +67,9 @@
       options.body = JSON.stringify(options.body);
     }
 
-    const res = await fetch(endpoint, options);
+    const res = await fetch(endpoint, { ...options, cache: 'no-store' });
     if (res.status === 401) {
-      logoutAdmin();
+      logoutAdmin(true, 'Session expired. Please log in again.');
       throw new Error('Session expired. Please log in again.');
     }
     const ct = res.headers.get('content-type') || '';
@@ -63,7 +78,7 @@
       data = await res.json();
     } else {
       const text = await res.text();
-      throw new Error(`Server returned HTTP ${res.status}: ${text.substring(0, 140)}`);
+      throw new Error(`Unexpected server response (HTTP ${res.status}). Check /api routing.`);
     }
     if (!res.ok) {
       throw new Error(data.error || 'Request failed.');
@@ -80,11 +95,13 @@
     try {
       const data = await apiCall('/api/auth/me');
       adminState.adminUser = data.admin;
+      adminState.isLoggingOut = false;
       showDashboardView();
       loadStats();
       loadApplications();
     } catch (e) {
-      logoutAdmin();
+      // Quietly clear expired stored token on page load without jarring logout toast
+      logoutAdmin(true);
     }
   }
 
@@ -98,6 +115,7 @@
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
         body: JSON.stringify({ username, password })
       });
       const ct = res.headers.get('content-type') || '';
@@ -106,12 +124,13 @@
         data = await res.json();
       } else {
         const text = await res.text();
-        throw new Error(`Server returned HTTP ${res.status}: ${text.substring(0, 140)}`);
+        throw new Error(`Unexpected response from server (HTTP ${res.status}): ${text.replace(/<[^>]+>/g, ' ').trim().substring(0, 120)}`);
       }
       if (!res.ok) throw new Error(data.error || 'Invalid credentials.');
 
       adminState.token = data.token;
       adminState.adminUser = data.admin;
+      adminState.isLoggingOut = false;
       localStorage.setItem('sichn_admin_token', data.token);
 
       showAdminToast(`Welcome back, ${data.admin.full_name}`, 'success');
@@ -126,22 +145,52 @@
     }
   }
 
-  function logoutAdmin() {
+  function logoutAdmin(silent = false, customMsg = null) {
+    if (adminState.isLoggingOut) return;
+    adminState.isLoggingOut = true;
+
     adminState.token = null;
     adminState.adminUser = null;
+    adminState.activeApplication = null;
     localStorage.removeItem('sichn_admin_token');
+
+    const modal = document.getElementById('dossier-modal');
+    if (modal) modal.classList.add('hidden');
+
+    const pwd = document.getElementById('admin_password');
+    if (pwd) pwd.value = '';
+
     showLoginView();
-    showAdminToast('You have been logged out of PGME portal.', 'info');
+
+    if (customMsg) {
+      showAdminToast(customMsg, 'error');
+    } else if (!silent) {
+      showAdminToast('You have been logged out of PGME portal.', 'info');
+    }
+
+    setTimeout(() => {
+      adminState.isLoggingOut = false;
+    }, 300);
   }
 
   function showLoginView() {
-    document.getElementById('admin-login-view').classList.remove('hidden');
-    document.getElementById('admin-dashboard-view').classList.add('hidden');
+    document.getElementById('admin-login-view')?.classList.remove('hidden');
+    document.getElementById('admin-dashboard-view')?.classList.add('hidden');
+    const badge = document.getElementById('admin-user-badge');
+    if (badge) {
+      badge.classList.add('hidden');
+      badge.classList.remove('flex');
+    }
   }
 
   function showDashboardView() {
-    document.getElementById('admin-login-view').classList.add('hidden');
-    document.getElementById('admin-dashboard-view').classList.remove('hidden');
+    document.getElementById('admin-login-view')?.classList.add('hidden');
+    document.getElementById('admin-dashboard-view')?.classList.remove('hidden');
+    const badge = document.getElementById('admin-user-badge');
+    if (badge) {
+      badge.classList.remove('hidden');
+      badge.classList.add('flex');
+    }
 
     if (adminState.adminUser) {
       document.getElementById('admin-display-name').textContent = adminState.adminUser.full_name;
@@ -165,14 +214,17 @@
       // Populate Department breakdown preview
       const deptList = document.getElementById('stat-top-depts');
       if (deptList && stats.byDepartment) {
-        deptList.innerHTML = stats.byDepartment.map(d => `
-          <div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-100">
-            <span class="text-slate-700 font-medium truncate max-w-xs">${d.preferred_department}</span>
-            <span class="font-bold bg-teal-50 text-teal-800 px-2 py-0.5 rounded">${d.count}</span>
-          </div>
-        `).join('');
+        if (stats.byDepartment.length === 0) {
+          deptList.innerHTML = '<p class="text-xs text-[#647e70] italic">No department data available yet.</p>';
+        } else {
+          deptList.innerHTML = stats.byDepartment.map(d => `
+            <div class="flex items-center justify-between text-xs py-1.5 border-b border-[#e6f2eb]">
+              <span class="text-[#133020] font-medium truncate max-w-xs">${escapeHtml(d.department || d.preferred_department || 'Unspecified')}</span>
+              <span class="font-bold bg-[#e6f7ee] text-[#006b34] px-2 py-0.5 rounded">${d.count}</span>
+            </div>
+          `).join('');
+        }
       }
-
     } catch (err) {
       console.error('Failed to load stats', err);
     }
@@ -183,8 +235,8 @@
     const tableBody = document.getElementById('applications-table-body');
     tableBody.innerHTML = `
       <tr>
-        <td colspan="8" class="text-center py-8 text-slate-500">
-          <i class="fa-solid fa-spinner fa-spin text-2xl text-teal-700"></i>
+        <td colspan="8" class="text-center py-8 text-[#475e52]">
+          <i class="fa-solid fa-spinner fa-spin text-2xl text-[#00A651]"></i>
           <p class="mt-2 text-xs">Querying PGME applicant records...</p>
         </td>
       </tr>
@@ -206,12 +258,11 @@
 
       renderTable(data.applications, data.total);
       renderPagination(data.page, data.totalPages, data.total);
-
     } catch (err) {
       tableBody.innerHTML = `
         <tr>
           <td colspan="8" class="text-center py-6 text-red-600 font-medium">
-            <i class="fa-solid fa-triangle-exclamation"></i> ${err.message}
+            <i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtml(err.message)}
           </td>
         </tr>
       `;
@@ -225,7 +276,7 @@
     if (!apps || apps.length === 0) {
       tableBody.innerHTML = `
         <tr>
-          <td colspan="8" class="text-center py-10 text-slate-400">
+          <td colspan="8" class="text-center py-10 text-[#647e70]">
             <i class="fa-regular fa-folder-open text-4xl mb-2"></i>
             <p>No internship applications match the specified criteria.</p>
           </td>
@@ -235,42 +286,42 @@
     }
 
     tableBody.innerHTML = apps.map(app => {
-      const statusClass = getStatusBadgeClass(app.status);
+      const statusClass = getStatusBadgeClass(app.status || '');
       const scoreBadge = app.score_total > 0
         ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-800"><i class="fa-solid fa-star text-amber-500 mr-1 text-[10px]"></i> ${app.score_total}/70</span>`
-        : `<span class="text-xs text-slate-400 italic">Unscored</span>`;
+        : `<span class="text-xs text-[#7c9487] italic">Unscored</span>`;
 
       return `
-        <tr class="hover:bg-slate-50 transition border-b border-slate-100">
-          <td class="font-mono font-bold text-teal-700 text-xs">
+        <tr class="hover:bg-[#f4fbf7] transition border-b border-[#edf5f0]">
+          <td class="font-mono font-bold text-[#008741] text-xs">
             <a href="javascript:void(0)" class="btn-open-dossier hover:underline" data-id="${app.id}">
-              ${app.tracking_id}
+              ${escapeHtml(app.tracking_id)}
             </a>
           </td>
           <td>
-            <div class="font-semibold text-slate-800 text-sm">${app.full_name}</div>
-            <div class="text-xs text-slate-500 font-mono">CNIC: ${app.cnic}</div>
+            <div class="font-semibold text-[#0f2419] text-sm">${escapeHtml(app.full_name)}</div>
+            <div class="text-xs text-[#475e52] font-mono">CNIC: ${escapeHtml(app.cnic)}</div>
           </td>
           <td>
-            <div class="text-xs font-semibold text-slate-700">${app.category}</div>
-            <div class="text-xs text-teal-800 font-medium truncate max-w-[200px]" title="${app.preferred_department}">
-              ${app.preferred_department}
+            <div class="text-xs font-semibold text-[#133020]">${escapeHtml(app.category)}</div>
+            <div class="text-xs text-[#006b34] font-medium truncate max-w-[200px]" title="${escapeHtml(app.preferred_department)}">
+              ${escapeHtml(app.preferred_department)}
             </div>
           </td>
           <td>
-            <div class="text-xs font-medium text-slate-800">${app.qualification} - ${app.degree_name}</div>
-            <div class="text-xs text-slate-500 truncate max-w-[180px]" title="${app.institute_name}">
-              ${app.institute_name}
+            <div class="text-xs font-medium text-[#0f2419]">${escapeHtml(app.qualification)} - ${escapeHtml(app.degree_name)}</div>
+            <div class="text-xs text-[#475e52] truncate max-w-[180px]" title="${escapeHtml(app.institute_name)}">
+              ${escapeHtml(app.institute_name)}
             </div>
           </td>
           <td>
-            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-medium">
-              ${app.preferred_location.replace('SICHN ', '')}
+            <span class="text-xs bg-[#e6f7ee] text-[#005a2b] px-2 py-0.5 rounded font-medium">
+              ${escapeHtml((app.preferred_location || '').replace('SICHN ', ''))}
             </span>
           </td>
           <td>
             <span class="badge-status badge-${statusClass}">
-              ${app.status}
+              ${escapeHtml(app.status)}
             </span>
           </td>
           <td>
@@ -306,7 +357,7 @@
     return 'pending';
   }
 
-  function renderPagination(page, totalPages, total) {
+  function renderPagination(page, totalPages) {
     const container = document.getElementById('table-pagination');
     if (!container) return;
 
@@ -320,7 +371,7 @@
         <button class="btn btn-secondary btn-sm ${page <= 1 ? 'opacity-50 cursor-not-allowed' : ''}" id="btn-page-prev" ${page <= 1 ? 'disabled' : ''}>
           <i class="fa-solid fa-chevron-left"></i> Prev
         </button>
-        <span class="text-xs font-semibold text-slate-600 px-2">Page ${page} of ${totalPages}</span>
+        <span class="text-xs font-semibold text-[#475e52] px-2">Page ${page} of ${totalPages}</span>
         <button class="btn btn-secondary btn-sm ${page >= totalPages ? 'opacity-50 cursor-not-allowed' : ''}" id="btn-page-next" ${page >= totalPages ? 'disabled' : ''}>
           Next <i class="fa-solid fa-chevron-right"></i>
         </button>
@@ -405,59 +456,106 @@
 
       // Show Modal
       document.getElementById('dossier-modal').classList.remove('hidden');
-
     } catch (err) {
       showAdminToast(err.message, 'error');
+    }
+  }
+
+  // Open/Download candidate document with Authorization Bearer header
+  async function viewAuthenticatedDocument(appId, docType, label, btnEl) {
+    const origHtml = btnEl.innerHTML;
+    btnEl.disabled = true;
+    btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading...';
+
+    try {
+      const res = await fetch(`/api/documents/${appId}/${docType}`, {
+        headers: { Authorization: `Bearer ${adminState.token}` },
+        cache: 'no-store'
+      });
+      if (res.status === 401) {
+        logoutAdmin(true, 'Session expired. Please log in again.');
+        return;
+      }
+      if (!res.ok) {
+        throw new Error(`Failed to fetch document (HTTP ${res.status})`);
+      }
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const win = window.open(blobUrl, '_blank', 'noopener');
+      if (!win) {
+        // Fallback direct download if popup blocked
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        const ext = blob.type.includes('pdf') ? 'pdf' : blob.type.includes('png') ? 'png' : 'jpg';
+        a.download = `${label.replace(/[^a-z0-9]+/gi, '_')}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    } catch (err) {
+      showAdminToast(err.message, 'error');
+    } finally {
+      btnEl.disabled = false;
+      btnEl.innerHTML = origHtml;
     }
   }
 
   function renderDossierDocuments(app) {
     const container = document.getElementById('dos-docs-container');
     const docs = [
-      { key: 'doc_cnic', label: 'CNIC / B-Form' },
-      { key: 'doc_resume', label: 'Curriculum Vitae (CV)' },
-      { key: 'doc_photo', label: 'Passport Size Photograph' },
-      { key: 'doc_enrollment', label: 'Enrollment / Bonafide Certificate' },
-      { key: 'doc_transcript', label: 'Academic Transcript' },
-      { key: 'doc_experience', label: 'Previous Internship Certificate' }
+      { key: 'doc_cnic', docType: 'cnic', label: 'CNIC / B-Form' },
+      { key: 'doc_resume', docType: 'resume', label: 'Curriculum Vitae (CV)' },
+      { key: 'doc_photo', docType: 'photo', label: 'Passport Size Photograph' },
+      { key: 'doc_enrollment', docType: 'enrollment', label: 'Recommendation / Enrollment Proof' },
+      { key: 'doc_transcript', docType: 'transcript', label: 'Academic Transcript' },
+      { key: 'doc_experience', docType: 'experience', label: 'Previous Internship Certificate' }
     ];
 
     container.innerHTML = docs.map(d => {
-      const file = app[d.key];
+      const hasFile = Boolean(app[d.key]);
       return `
-        <div class="flex items-center justify-between p-3 border rounded-lg bg-slate-50">
+        <div class="flex items-center justify-between p-3 border border-[#d6e7dd] rounded-lg bg-[#f4faf6]">
           <div class="flex items-center gap-3">
-            <i class="fa-solid ${file ? 'fa-file-pdf text-red-600 text-xl' : 'fa-circle-xmark text-slate-300 text-xl'}"></i>
+            <i class="fa-solid ${hasFile ? 'fa-file-circle-check text-[#00A651] text-xl' : 'fa-circle-xmark text-slate-300 text-xl'}"></i>
             <div>
-              <div class="text-xs font-bold text-slate-800">${d.label}</div>
-              <div class="text-[11px] text-slate-500">${file ? file : 'Not submitted'}</div>
+              <div class="text-xs font-bold text-[#0f2419]">${escapeHtml(d.label)}</div>
+              <div class="text-[11px] ${hasFile ? 'text-[#008741] font-medium' : 'text-[#647e70]'}">
+                ${hasFile ? 'Verified &amp; Attached' : 'Not submitted'}
+              </div>
             </div>
           </div>
           <div>
-            ${file ? `
-              <a href="/api/documents/${file}" target="_blank" class="btn btn-secondary btn-sm text-xs py-1 px-2.5">
+            ${hasFile ? `
+              <button type="button" class="btn btn-secondary btn-sm text-xs py-1 px-2.5 btn-view-doc" data-id="${app.id}" data-doc="${d.docType}" data-label="${escapeHtml(d.label)}">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i> View / Download
-              </a>
-            ` : '<span class="text-xs text-slate-400 italic">None</span>'}
+              </button>
+            ` : '<span class="text-xs text-[#7c9487] italic">None</span>'}
           </div>
         </div>
       `;
     }).join('');
+
+    container.querySelectorAll('.btn-view-doc').forEach(btn => {
+      btn.addEventListener('click', () => {
+        viewAuthenticatedDocument(btn.dataset.id, btn.dataset.doc, btn.dataset.label, btn);
+      });
+    });
   }
 
   function renderDossierNotes(notes) {
     const list = document.getElementById('dos-notes-list');
     if (!notes || notes.length === 0) {
-      list.innerHTML = '<p class="text-xs text-slate-400 italic">No committee notes added yet.</p>';
+      list.innerHTML = '<p class="text-xs text-[#647e70] italic">No committee notes added yet.</p>';
       return;
     }
     list.innerHTML = notes.map(n => `
-      <div class="p-2.5 bg-amber-50/60 border border-amber-200/60 rounded-lg text-xs mb-2">
-        <div class="flex justify-between font-bold text-amber-900 mb-1">
-          <span>${n.admin_name}</span>
-          <span class="text-[10px] text-slate-500 font-normal">${new Date(n.created_at).toLocaleString()}</span>
+      <div class="p-2.5 bg-white border border-[#cce5d7] rounded-lg text-xs mb-2">
+        <div class="flex justify-between font-bold text-[#005a2b] mb-1">
+          <span>${escapeHtml(n.admin_name)}</span>
+          <span class="text-[10px] text-[#546e5f] font-normal">${new Date(n.created_at).toLocaleString()}</span>
         </div>
-        <p class="text-slate-700">${n.note}</p>
+        <p class="text-[#0f2419]">${escapeHtml(n.note)}</p>
       </div>
     `).join('');
   }
@@ -467,28 +565,71 @@
     list.innerHTML = (timeline || []).map(t => `
       <div class="timeline-item">
         <div class="timeline-dot"></div>
-        <div class="text-xs font-bold text-slate-800">${t.title}</div>
-        <div class="text-[11px] text-slate-500">${new Date(t.created_at).toLocaleString()}</div>
-        <div class="text-xs text-slate-600 mt-0.5">${t.description || ''}</div>
+        <div class="text-xs font-bold text-[#0f2419]">${escapeHtml(t.title)}</div>
+        <div class="text-[11px] text-[#546e5f]">${new Date(t.created_at).toLocaleString()}</div>
+        <div class="text-xs text-[#475e52] mt-0.5">${escapeHtml(t.description || '')}</div>
       </div>
     `).join('');
   }
 
   function updateRubricTotal() {
-    const a = parseInt(document.getElementById('rubric-academic').value || 0, 10);
-    const e = parseInt(document.getElementById('rubric-experience').value || 0, 10);
-    const s = parseInt(document.getElementById('rubric-sop').value || 0, 10);
+    const a = Math.max(0, Math.min(30, parseInt(document.getElementById('rubric-academic').value || 0, 10) || 0));
+    const e = Math.max(0, Math.min(20, parseInt(document.getElementById('rubric-experience').value || 0, 10) || 0));
+    const s = Math.max(0, Math.min(20, parseInt(document.getElementById('rubric-sop').value || 0, 10) || 0));
     const total = a + e + s;
     document.getElementById('rubric-total').textContent = `${total} / 70`;
     return total;
   }
 
+  // Export CSV with Bearer Authorization header
+  async function exportCsvAuthenticated() {
+    const btn = document.getElementById('btn-export-csv');
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Exporting CSV...';
+
+    try {
+      const res = await fetch('/api/admin/export', {
+        headers: { Authorization: `Bearer ${adminState.token}` },
+        cache: 'no-store'
+      });
+      if (res.status === 401) {
+        logoutAdmin(true, 'Session expired. Please log in again.');
+        return;
+      }
+      if (!res.ok) {
+        throw new Error(`Export failed (HTTP ${res.status})`);
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SICHN_Internship_Applications_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      showAdminToast('Candidate CSV exported successfully.', 'success');
+    } catch (err) {
+      showAdminToast(err.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = orig;
+    }
+  }
+
   // Setup Event Listeners
   function setupAdminEvents() {
-    // Demo Login Helper
-    document.getElementById('btn-fill-demo')?.addEventListener('click', () => {
-      document.getElementById('admin_username').value = 'pgme.admin@sichn.gov.pk';
-      document.getElementById('admin_password').value = 'SichnAdmin2026!';
+    // Password visibility toggle
+    const toggleBtn = document.getElementById('toggle-admin-password');
+    const pwdInput = document.getElementById('admin_password');
+    toggleBtn?.addEventListener('click', () => {
+      if (!pwdInput) return;
+      const isHidden = pwdInput.type === 'password';
+      pwdInput.type = isHidden ? 'text' : 'password';
+      toggleBtn.innerHTML = isHidden
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
     });
 
     // Login Form
@@ -500,7 +641,7 @@
     });
 
     // Logout
-    document.getElementById('btn-admin-logout')?.addEventListener('click', logoutAdmin);
+    document.getElementById('btn-admin-logout')?.addEventListener('click', () => logoutAdmin(false));
 
     // Search and Filters
     const searchInput = document.getElementById('admin-search-input');
@@ -530,14 +671,21 @@
       showAdminToast('Records refreshed.', 'info');
     });
 
-    // Export CSV
-    document.getElementById('btn-export-csv')?.addEventListener('click', () => {
-      window.location.href = '/api/admin/export';
-    });
+    // Export CSV (Authenticated)
+    document.getElementById('btn-export-csv')?.addEventListener('click', exportCsvAuthenticated);
 
-    // Dossier Modal Close
+    // Dossier Modal Close (Button, Backdrop, Escape)
+    const modalEl = document.getElementById('dossier-modal');
     document.getElementById('btn-close-dossier')?.addEventListener('click', () => {
-      document.getElementById('dossier-modal').classList.add('hidden');
+      modalEl?.classList.add('hidden');
+    });
+    modalEl?.addEventListener('click', e => {
+      if (e.target === modalEl) modalEl.classList.add('hidden');
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modalEl && !modalEl.classList.contains('hidden')) {
+        modalEl.classList.add('hidden');
+      }
     });
 
     // Rubric Score Inputs
@@ -563,6 +711,7 @@
           body: payload
         });
         showAdminToast('Rubric evaluation saved.', 'success');
+        openDossierModal(adminState.activeApplication.id);
         loadApplications();
       } catch (err) {
         showAdminToast(err.message, 'error');

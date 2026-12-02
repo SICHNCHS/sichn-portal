@@ -70,8 +70,8 @@ const PORTAL_CONFIG = {
   locations: [
     { id: 'karachi_main', name: 'SICHN Karachi (Main Campus - Korangi)', address: 'Plot 39/1, Sector 23, Korangi Industrial Area, Karachi' },
     { id: 'sukkur', name: 'SICHN Sukkur Campus', address: 'Near Civil Hospital, Sukkur' },
-    { id: 'larkana', name: 'SICHN Larkana Pediatric Center', address: 'VIP Road, Larkana' },
-    { id: 'hyderabad_tele', name: 'SICHN Hyderabad Telemedicine & Outreach Hub', address: 'Qasimabad, Hyderabad' }
+    // { id: 'larkana', name: 'SICHN Larkana Pediatric Center', address: 'VIP Road, Larkana' },
+    // { id: 'hyderabad_tele', name: 'SICHN Hyderabad Telemedicine & Outreach Hub', address: 'Qasimabad, Hyderabad' }
   ],
   durations: ['1 Month', '2 Months', '3 Months', '6 Months', 'Elective / Customized'],
   qualifications: ['Matriculation', 'Intermediate', 'Diploma', "Bachelor's Degree", "Master's Degree", 'MPhil / MS', 'PhD', 'Other'],
@@ -98,6 +98,8 @@ const PORTAL_CONFIG = {
 function sendJson(res, statusCode, data) {
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Pragma': 'no-cache',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
@@ -238,8 +240,16 @@ const appHandler = async (req, res) => {
   const parsedUrl = url.parse(req.url, true);
   let pathname = parsedUrl.pathname || '/';
 
-  // Vercel sends rewritten requests with the original route still in req.url,
-  // so pathname already contains /api/... — no transformation needed.
+  // Defense-in-depth: reconstruct catch-all path if serverless platform left the template path intact
+  if ((pathname === '/api/[...path]' || pathname === '/api' || pathname === '/') && parsedUrl.query && parsedUrl.query.path) {
+    const subPath = Array.isArray(parsedUrl.query.path)
+      ? parsedUrl.query.path.join('/')
+      : String(parsedUrl.query.path);
+    pathname = '/api/' + subPath.replace(/^\/+/, '');
+  } else if (req.headers && req.headers['x-vercel-original-url'] && pathname === '/api/[...path]') {
+    pathname = String(req.headers['x-vercel-original-url']).split('?')[0];
+  }
+
   if (pathname.length > 1 && pathname.endsWith('/')) {
     pathname = pathname.slice(0, -1);
   }
@@ -457,7 +467,7 @@ const appHandler = async (req, res) => {
       const appMatch = pathname.match(/^\/api\/admin\/applications\/(\d+)$/);
       if (appMatch && method === 'GET') {
         const id = parseInt(appMatch[1], 10);
-        const app = await db.getApplicationById(id);
+        const app = await db.getApplicationDossierById(id);
         if (!app) return sendJson(res, 404, { success: false, error: 'Application not found.' });
         const [notes, timeline] = await Promise.all([db.getNotes(id), db.getTimeline(id)]);
         return sendJson(res, 200, { success: true, application: app, notes, timeline });
@@ -466,6 +476,8 @@ const appHandler = async (req, res) => {
       const statusMatch = pathname.match(/^\/api\/admin\/applications\/(\d+)\/status$/);
       if (statusMatch && method === 'PATCH') {
         const id = parseInt(statusMatch[1], 10);
+        const existing = await db.getApplicationDossierById(id);
+        if (!existing) return sendJson(res, 404, { success: false, error: 'Application not found.' });
         const body = await parseJsonBody(req);
         if (!body.status)
           return sendJson(res, 400, { success: false, error: 'Status is required.' });
@@ -482,10 +494,12 @@ const appHandler = async (req, res) => {
       const scoreMatch = pathname.match(/^\/api\/admin\/applications\/(\d+)\/score$/);
       if (scoreMatch && method === 'POST') {
         const id = parseInt(scoreMatch[1], 10);
+        const existing = await db.getApplicationDossierById(id);
+        if (!existing) return sendJson(res, 404, { success: false, error: 'Application not found.' });
         const body = await parseJsonBody(req);
-        const academic = parseInt(body.score_academic || 0, 10);
-        const experience = parseInt(body.score_experience || 0, 10);
-        const sop = parseInt(body.score_sop || 0, 10);
+        const academic = Math.max(0, Math.min(30, parseInt(body.score_academic || 0, 10) || 0));
+        const experience = Math.max(0, Math.min(20, parseInt(body.score_experience || 0, 10) || 0));
+        const sop = Math.max(0, Math.min(20, parseInt(body.score_sop || 0, 10) || 0));
         const total = academic + experience + sop;
         await db.updateScore(id, {
           score_academic: academic, score_experience: experience, score_sop: sop,
@@ -497,6 +511,8 @@ const appHandler = async (req, res) => {
       const noteMatch = pathname.match(/^\/api\/admin\/applications\/(\d+)\/notes$/);
       if (noteMatch && method === 'POST') {
         const id = parseInt(noteMatch[1], 10);
+        const existing = await db.getApplicationDossierById(id);
+        if (!existing) return sendJson(res, 404, { success: false, error: 'Application not found.' });
         const body = await parseJsonBody(req);
         if (!body.note || !body.note.trim())
           return sendJson(res, 400, { success: false, error: 'Note text cannot be empty.' });
@@ -533,6 +549,11 @@ const appHandler = async (req, res) => {
         });
         return res.end('\uFEFF' + csvRows.join('\r\n'));
       }
+    }
+
+    // ------- Unknown API routes must return JSON 404 (never fall back to index.html) -------
+    if (pathname === '/api' || pathname.startsWith('/api/')) {
+      return sendJson(res, 404, { success: false, error: `API endpoint not found: ${method} ${pathname}` });
     }
 
     // ------- Static files -------

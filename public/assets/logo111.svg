@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120" width="100%" height="100%">
   <defs>
     <linearGradient id="sichnGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f766e"/>
-      <stop offset="100%" stop-color="#044e46"/>
+      <stop offset="0%" stop-color="#00A651"/>
+      <stop offset="100%" stop-color="#005A2B"/>
     </linearGradient>
     <linearGradient id="sichnGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#b45309"/>
+      <stop offset="0%" stop-color="#f5821f"/>
+      <stop offset="100%" stop-color="#d96b08"/>
     </linearGradient>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.15"/>
@@ -26,14 +26,14 @@
 
     <!-- Mother & Child / Neonatal Heart Motif -->
     <path d="M 50 50 C 44 43, 33 46, 33 55 C 33 65, 47 73, 50 78 C 53 73, 67 65, 67 55 C 67 46, 56 43, 50 50 Z" fill="#ffffff" opacity="0.95"/>
-    <circle cx="50" cy="56" r="3" fill="#0f766e"/>
-    <path d="M 46 66 Q 50 62 54 66" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="50" cy="56" r="3" fill="#00A651"/>
+    <path d="M 46 66 Q 50 62 54 66" fill="none" stroke="#00A651" stroke-width="2" stroke-linecap="round"/>
   </g>
 
   <!-- Typography -->
   <g transform="translate(125, 28)">
     <!-- Government of Sindh Subheading -->
-    <text x="0" y="0" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e" letter-spacing="1.5">
+    <text x="0" y="0" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#008741" letter-spacing="1.5">
       GOVERNMENT OF SINDH
     </text>
     

@@ -17,22 +17,22 @@
   <!-- Custom SICHN Enterprise CSS -->
   <link rel="stylesheet" href="/css/custom.css">
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col antialiased">
+<body class="bg-[#f4faf6] text-[#0f2419] min-h-screen flex flex-col antialiased">
 
   <!-- Toast Container -->
   <div id="toast-container"></div>
 
   <!-- Admin Top Bar -->
-  <div class="top-gov-bar py-1.5 px-4 sm:px-8 border-b border-teal-800">
+  <div class="top-gov-bar py-1.5 px-4 sm:px-8 border-b border-[#005a2b]">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between text-xs">
       <div class="flex items-center gap-2">
-        <i class="fa-solid fa-lock text-amber-400"></i>
+        <i class="fa-solid fa-lock text-[#86efac]"></i>
         <span class="font-bold">SICHN INTERNAL APPLICATION REVIEW SYSTEM</span>
-        <span class="text-teal-300">|</span>
-        <span class="text-teal-100">Restricted PGME Access</span>
+        <span class="text-emerald-300">|</span>
+        <span class="text-emerald-100">Restricted PGME Access</span>
       </div>
       <div>
-        <a href="/" class="text-teal-200 hover:text-white flex items-center gap-1 font-semibold">
+        <a href="/" class="text-emerald-100 hover:text-white flex items-center gap-1 font-semibold transition">
           <i class="fa-solid fa-arrow-left text-xs"></i> Back to Public Portal
         </a>
       </div>
@@ -40,20 +40,20 @@
   </div>
 
   <!-- Main Admin Header -->
-  <header class="bg-white border-b border-slate-200 shadow-sm py-3 px-4 sm:px-8">
+  <header class="bg-white border-b-2 border-[#00A651] shadow-sm py-3 px-4 sm:px-8">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <img src="/assets/logo.png" alt="SICHN Logo" class="h-12 sm:h-14 w-auto">
         <div>
-          <h1 class="text-lg font-black text-slate-900 tracking-tight leading-none">PGME SELECTION BOARD</h1>
-          <span class="text-xs text-amber-700 font-bold uppercase tracking-wider">Candidate Dossier &amp; Review Management</span>
+          <h1 class="text-lg font-black text-[#004d25] tracking-tight leading-none">PGME SELECTION BOARD</h1>
+          <span class="text-xs text-[#008741] font-bold uppercase tracking-wider">Candidate Dossier &amp; Review Management</span>
         </div>
       </div>
 
-      <div id="admin-user-badge" class="flex items-center gap-3">
+      <div id="admin-user-badge" class="hidden items-center gap-3">
         <div class="text-right text-xs">
-          <div class="font-bold text-slate-800" id="admin-display-name">Director PGME</div>
-          <div class="text-teal-700 font-medium" id="admin-display-role">Postgraduate Medical Education</div>
+          <div class="font-bold text-[#0f2419]" id="admin-display-name">Director PGME</div>
+          <div class="text-[#008741] font-medium" id="admin-display-role">Postgraduate Medical Education</div>
         </div>
         <button id="btn-admin-logout" class="btn btn-secondary btn-sm py-1.5 px-3 text-xs" title="Sign out">
           <i class="fa-solid fa-right-from-bracket"></i> Logout
@@ -67,13 +67,13 @@
 
     <!-- VIEW 1: ADMIN LOGIN VIEW -->
     <div id="admin-login-view" class="max-w-md mx-auto py-12">
-      <div class="form-card shadow-xl border-t-4 border-teal-700">
+      <div class="form-card shadow-xl border-t-4 border-[#00A651]">
         <div class="text-center mb-6">
-          <div class="w-14 h-14 bg-teal-100 text-teal-800 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner">
+          <div class="w-14 h-14 bg-[#e6f7ee] text-[#008741] border border-[#a7e3c3] rounded-full flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
-          <h2 class="text-2xl font-black text-slate-900">PGME Staff Login</h2>
-          <p class="text-xs text-slate-500 mt-1">Authorized personnel only. Please sign in with your SICHN credentials.</p>
+          <h2 class="text-2xl font-black text-[#004d25]">PGME Admin Login</h2>
+          <p class="text-xs text-[#475e52] mt-1">Authorized personnel only. Please sign in with your SICHN credentials.</p>
         </div>
 
         <form id="admin-login-form" class="space-y-4">
@@ -84,19 +84,17 @@
 
           <div>
             <label for="admin_password" class="form-label">Password <span class="req">*</span></label>
-            <input type="password" id="admin_password" class="form-control" placeholder="••••••••••••" required autocomplete="current-password">
+            <div class="relative">
+              <input type="password" id="admin_password" class="form-control pr-10" placeholder="••••••••••••" required autocomplete="current-password">
+              <button type="button" id="toggle-admin-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#475e52] hover:text-[#008741] text-sm" title="Show or hide password" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
           </div>
 
           <button type="submit" id="btn-admin-login" class="btn btn-primary w-full py-3 font-bold shadow-md">
             <i class="fa-solid fa-lock"></i> Secure PGME Login
           </button>
-
-          <!-- Pre-filled Credentials Demo Button -->
-          <!-- <div class="pt-4 border-t border-slate-100 text-center">
-            <button type="button" id="btn-fill-demo" class="text-xs text-teal-700 hover:text-teal-900 font-semibold bg-teal-50 px-3 py-1.5 rounded-lg border border-teal-200 transition">
-              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Fill Demo Credentials (pgme.admin)
-            </button> -->
-          </div>
         </form>
       </div>
     </div>
@@ -107,10 +105,10 @@
       <!-- Real-time KPI Metric Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         <!-- Total -->
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Total Received</div>
-          <div class="text-2xl font-black text-slate-900" id="stat-total">0</div>
-          <div class="text-[10px] text-teal-600 font-semibold mt-1"><i class="fa-solid fa-folder-open"></i> All disciplines</div>
+        <div class="bg-white p-4 rounded-xl border border-[#cce5d7] shadow-sm">
+          <div class="text-[11px] font-bold text-[#475e52] uppercase tracking-wider mb-1">Total Received</div>
+          <div class="text-2xl font-black text-[#0f2419]" id="stat-total">0</div>
+          <div class="text-[10px] text-[#008741] font-semibold mt-1"><i class="fa-solid fa-folder-open"></i> All disciplines</div>
         </div>
 
         <!-- Pending -->
@@ -135,10 +133,10 @@
         </div>
 
         <!-- Accepted -->
-        <div class="bg-white p-4 rounded-xl border border-emerald-200 bg-emerald-50/20 shadow-sm">
-          <div class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider mb-1">Selected / Offered</div>
-          <div class="text-2xl font-black text-emerald-700" id="stat-accepted">0</div>
-          <div class="text-[10px] text-emerald-600 font-semibold mt-1"><i class="fa-solid fa-check"></i> Final candidates</div>
+        <div class="bg-white p-4 rounded-xl border border-[#86efac] bg-[#e6f7ee]/60 shadow-sm">
+          <div class="text-[11px] font-bold text-[#006b34] uppercase tracking-wider mb-1">Selected / Offered</div>
+          <div class="text-2xl font-black text-[#008741]" id="stat-accepted">0</div>
+          <div class="text-[10px] text-[#00A651] font-semibold mt-1"><i class="fa-solid fa-check"></i> Final candidates</div>
         </div>
 
         <!-- Rejected -->
@@ -151,23 +149,23 @@
 
       <!-- Quick Breakdown Strip -->
       <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
-        <div class="lg:col-span-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div class="lg:col-span-3 bg-white p-4 rounded-xl border border-[#d6e7dd] shadow-sm flex flex-col justify-between">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-              <i class="fa-solid fa-chart-pie text-teal-700 mr-1"></i> Top Department Preferences
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#475e52]">
+              <i class="fa-solid fa-chart-pie text-[#00A651] mr-1"></i> Top Department Preferences
             </h3>
-            <span class="text-xs text-slate-400">Distribution of applicant choices</span>
+            <span class="text-xs text-[#647e70]">Distribution of applicant choices</span>
           </div>
           <div id="stat-top-depts" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
             <!-- Injected via JS -->
           </div>
         </div>
 
-        <div class="bg-gradient-to-br from-teal-900 to-teal-950 text-white p-5 rounded-xl shadow-md flex flex-col justify-between">
+        <div class="bg-gradient-to-br from-[#005a2b] to-[#003b1c] text-white p-5 rounded-xl shadow-md flex flex-col justify-between border border-[#008741]">
           <div>
-            <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider block mb-1">Committee Actions</span>
+            <span class="text-[10px] font-bold text-[#86efac] uppercase tracking-wider block mb-1">Committee Actions</span>
             <h3 class="text-base font-extrabold mb-2">Export Data &amp; Reports</h3>
-            <p class="text-xs text-teal-200 leading-relaxed mb-4">
+            <p class="text-xs text-emerald-100 leading-relaxed mb-4">
               Download complete candidate pool as a UTF-8 CSV spreadsheet for committee evaluation meetings.
             </p>
           </div>
@@ -178,12 +176,12 @@
       </div>
 
       <!-- Filter & Search Toolbar -->
-      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+      <div class="bg-white p-4 rounded-xl border border-[#d6e7dd] shadow-sm space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
           <!-- Search -->
           <div class="lg:col-span-4">
             <div class="relative">
-              <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-[#475e52] text-xs"></i>
               <input type="text" id="admin-search-input" class="form-control pl-8 text-xs" placeholder="Search by Candidate Name, CNIC, Tracking ID, University...">
             </div>
           </div>
@@ -221,8 +219,6 @@
               <option value="All">All Locations</option>
               <option value="SICHN Karachi (Main Campus - Korangi)">Karachi Main</option>
               <option value="SICHN Sukkur">Sukkur</option>
-              <!-- <option value="SICHN Larkana">Larkana</option>
-              <option value="SICHN Hyderabad Telemedicine Hub">Hyderabad</option> -->
             </select>
           </div>
 
@@ -236,12 +232,12 @@
       </div>
 
       <!-- Applications Data Table -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="font-bold text-slate-800 text-sm">
-            <i class="fa-solid fa-users text-teal-700 mr-1.5"></i> SICHN Internship Candidates Registry
+      <div class="bg-white rounded-xl border border-[#d6e7dd] shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-[#e6f2eb] flex items-center justify-between">
+          <h3 class="font-bold text-[#004d25] text-sm">
+            <i class="fa-solid fa-users text-[#00A651] mr-1.5"></i> SICHN Internship Candidates Registry
           </h3>
-          <span class="text-xs text-slate-500 font-semibold" id="table-count-label">Loading records...</span>
+          <span class="text-xs text-[#475e52] font-semibold" id="table-count-label">Loading records...</span>
         </div>
 
         <div class="data-table-container">
@@ -265,7 +261,7 @@
         </div>
 
         <!-- Pagination Bar -->
-        <div class="p-4 border-t border-slate-100 flex items-center justify-between" id="table-pagination">
+        <div class="p-4 border-t border-[#e6f2eb] flex items-center justify-between" id="table-pagination">
           <!-- Populated via admin.js -->
         </div>
       </div>
@@ -278,9 +274,9 @@
   <div id="dossier-modal" class="modal-overlay hidden">
     <div class="modal-content">
       <!-- Modal Header -->
-      <div class="bg-teal-900 text-white p-5 rounded-t-16 flex items-center justify-between">
+      <div class="bg-gradient-to-r from-[#004d25] to-[#007a3d] text-white p-5 rounded-t-2xl flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-teal-800 rounded-full flex items-center justify-center font-mono font-bold text-amber-400">
+          <div class="w-10 h-10 bg-[#00A651] rounded-full flex items-center justify-center font-mono font-bold text-white shadow">
             <i class="fa-solid fa-user-doctor"></i>
           </div>
           <div>
@@ -288,86 +284,86 @@
               <h3 class="text-lg font-extrabold" id="dossier-candidate-name">Candidate Name</h3>
               <span id="dossier-status-badge" class="badge-status badge-pending text-[10px]">Pending</span>
             </div>
-            <div class="text-xs text-teal-200 font-mono">Tracking ID: <span id="dossier-tracking-id">SICHN-2026-XXXXX</span></div>
+            <div class="text-xs text-emerald-100 font-mono">Tracking ID: <span id="dossier-tracking-id">SICHN-2026-XXXXX</span></div>
           </div>
         </div>
 
         <div class="flex items-center gap-2">
-          <button id="btn-print-dossier" class="btn btn-secondary btn-sm py-1.5 px-3 text-xs bg-teal-800 border-teal-700 text-white hover:bg-teal-700">
+          <button id="btn-print-dossier" class="btn btn-secondary btn-sm py-1.5 px-3 text-xs bg-[#006b34] border-[#00A651] text-white hover:bg-[#008741]">
             <i class="fa-solid fa-print"></i> Print Dossier
           </button>
-          <button id="btn-close-dossier" class="text-white hover:text-amber-300 text-xl font-bold px-2 py-1">
+          <button id="btn-close-dossier" class="text-white hover:text-[#86efac] text-xl font-bold px-2 py-1" aria-label="Close modal">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
       </div>
 
       <!-- Modal Body with Tabs/Panels -->
-      <div class="p-6 space-y-6 text-xs text-slate-700">
+      <div class="p-6 space-y-6 text-xs text-[#133020]">
 
         <!-- Dossier Section 1: Candidate Profile -->
-        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-id-card text-teal-700"></i> Personal &amp; Contact Information
+        <div class="bg-[#f4faf6] p-4 rounded-xl border border-[#d6e7dd]">
+          <h4 class="font-bold text-[#004d25] text-sm mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-id-card text-[#00A651]"></i> Personal &amp; Contact Information
           </h4>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-            <div><span class="text-slate-400 block">Full Name:</span> <strong id="dos-fullname" class="text-slate-800">-</strong></div>
-            <div><span class="text-slate-400 block">Father's Name:</span> <strong id="dos-father" class="text-slate-800">-</strong></div>
-            <div><span class="text-slate-400 block">CNIC / B-Form:</span> <strong id="dos-cnic" class="font-mono text-slate-800">-</strong></div>
-            <div><span class="text-slate-400 block">DOB / Gender:</span> <span id="dos-dob">-</span></div>
-            <div><span class="text-slate-400 block">Mobile:</span> <strong id="dos-mobile" class="font-mono text-slate-800">-</strong></div>
-            <div><span class="text-slate-400 block">Email:</span> <strong id="dos-email" class="text-slate-800">-</strong></div>
-            <div class="col-span-2"><span class="text-slate-400 block">Permanent Address:</span> <span id="dos-perm-addr">-</span></div>
-            <div><span class="text-slate-400 block">Emergency Contact:</span> <span id="dos-emergency">-</span></div>
-            <div class="col-span-3"><span class="text-slate-400 block">Current Address:</span> <span id="dos-curr-addr">-</span></div>
+            <div><span class="text-[#546e5f] block">Full Name:</span> <strong id="dos-fullname" class="text-[#0f2419]">-</strong></div>
+            <div><span class="text-[#546e5f] block">Father's Name:</span> <strong id="dos-father" class="text-[#0f2419]">-</strong></div>
+            <div><span class="text-[#546e5f] block">CNIC / B-Form:</span> <strong id="dos-cnic" class="font-mono text-[#0f2419]">-</strong></div>
+            <div><span class="text-[#546e5f] block">DOB / Gender:</span> <span id="dos-dob">-</span></div>
+            <div><span class="text-[#546e5f] block">Mobile:</span> <strong id="dos-mobile" class="font-mono text-[#0f2419]">-</strong></div>
+            <div><span class="text-[#546e5f] block">Email:</span> <strong id="dos-email" class="text-[#0f2419]">-</strong></div>
+            <div class="col-span-2"><span class="text-[#546e5f] block">Permanent Address:</span> <span id="dos-perm-addr">-</span></div>
+            <div><span class="text-[#546e5f] block">Emergency Contact:</span> <span id="dos-emergency">-</span></div>
+            <div class="col-span-3"><span class="text-[#546e5f] block">Current Address:</span> <span id="dos-curr-addr">-</span></div>
           </div>
         </div>
 
         <!-- Dossier Section 2: Academic & Internship Preference -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center gap-2">
-              <i class="fa-solid fa-graduation-cap text-teal-700"></i> Academic Profile
+          <div class="bg-[#f4faf6] p-4 rounded-xl border border-[#d6e7dd]">
+            <h4 class="font-bold text-[#004d25] text-sm mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-[#00A651]"></i> Academic Profile
             </h4>
             <div class="space-y-2">
-              <div><span class="text-slate-400 block">Qualification:</span> <strong id="dos-qual" class="text-slate-800">-</strong></div>
-              <div><span class="text-slate-400 block">Degree / Major:</span> <strong id="dos-degree" class="text-teal-900">-</strong></div>
-              <div><span class="text-slate-400 block">Institute &amp; City:</span> <span id="dos-univ">-</span></div>
-              <div><span class="text-slate-400 block">Duration / Enrolled:</span> <span id="dos-years">-</span></div>
-              <div><span class="text-slate-400 block">Marks / CGPA:</span> <strong id="dos-cgpa" class="text-teal-800 font-bold">-</strong></div>
-              <div><span class="text-slate-400 block">Status:</span> <span id="dos-enrolled-status">-</span></div>
+              <div><span class="text-[#546e5f] block">Qualification:</span> <strong id="dos-qual" class="text-[#0f2419]">-</strong></div>
+              <div><span class="text-[#546e5f] block">Degree / Major:</span> <strong id="dos-degree" class="text-[#005a2b]">-</strong></div>
+              <div><span class="text-[#546e5f] block">Institute &amp; City:</span> <span id="dos-univ">-</span></div>
+              <div><span class="text-[#546e5f] block">Duration / Enrolled:</span> <span id="dos-years">-</span></div>
+              <div><span class="text-[#546e5f] block">Marks / CGPA:</span> <strong id="dos-cgpa" class="text-[#008741] font-bold">-</strong></div>
+              <div><span class="text-[#546e5f] block">Status:</span> <span id="dos-enrolled-status">-</span></div>
             </div>
           </div>
 
-          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center gap-2">
-              <i class="fa-solid fa-stethoscope text-teal-700"></i> Internship Preferences
+          <div class="bg-[#f4faf6] p-4 rounded-xl border border-[#d6e7dd]">
+            <h4 class="font-bold text-[#004d25] text-sm mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-stethoscope text-[#00A651]"></i> Internship Preferences
             </h4>
             <div class="space-y-2">
-              <div><span class="text-slate-400 block">Discipline Category:</span> <strong id="dos-category" class="text-slate-800">-</strong></div>
-              <div><span class="text-slate-400 block">Requested Department:</span> <strong id="dos-dept" class="text-teal-900">-</strong></div>
-              <div><span class="text-slate-400 block">Campus Location:</span> <strong id="dos-location" class="text-slate-800">-</strong></div>
-              <div><span class="text-slate-400 block">Duration &amp; Start:</span> <span id="dos-duration">-</span> (Starts: <span id="dos-start-date">-</span>)</div>
-              <div><span class="text-slate-400 block">Prior Internship:</span> <span id="dos-prior-intern">-</span></div>
+              <div><span class="text-[#546e5f] block">Discipline Category:</span> <strong id="dos-category" class="text-[#0f2419]">-</strong></div>
+              <div><span class="text-[#546e5f] block">Requested Department:</span> <strong id="dos-dept" class="text-[#005a2b]">-</strong></div>
+              <div><span class="text-[#546e5f] block">Campus Location:</span> <strong id="dos-location" class="text-[#0f2419]">-</strong></div>
+              <div><span class="text-[#546e5f] block">Duration &amp; Start:</span> <span id="dos-duration">-</span> (Starts: <span id="dos-start-date">-</span>)</div>
+              <div><span class="text-[#546e5f] block">Prior Internship:</span> <span id="dos-prior-intern">-</span></div>
             </div>
           </div>
         </div>
 
         <!-- Dossier Statement of Purpose -->
-        <div class="bg-amber-50/40 p-4 rounded-xl border border-amber-200">
-          <h4 class="font-bold text-amber-950 text-sm mb-2 flex items-center gap-2">
-            <i class="fa-solid fa-quote-left text-amber-600"></i> Statement of Purpose / Why Join SICHN?
+        <div class="bg-[#e6f7ee]/60 p-4 rounded-xl border border-[#a7e3c3]">
+          <h4 class="font-bold text-[#004d25] text-sm mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-quote-left text-[#00A651]"></i> Statement of Purpose / Why Join SICHN?
           </h4>
-          <p id="dos-why-join" class="text-slate-800 leading-relaxed italic bg-white p-3 rounded-lg border border-amber-200/60">-</p>
-          <div class="mt-2 text-slate-500 font-serif">
-            Digital Signature: <strong id="dos-signature" class="font-bold text-slate-800">-</strong>
+          <p id="dos-why-join" class="text-[#0f2419] leading-relaxed italic bg-white p-3 rounded-lg border border-[#ccebd9]">-</p>
+          <div class="mt-2 text-[#475e52] font-serif">
+            Digital Signature: <strong id="dos-signature" class="font-bold text-[#004d25]">-</strong>
           </div>
         </div>
 
         <!-- Dossier Section 3: Uploaded Documents -->
         <div>
-          <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-file-pdf text-teal-700"></i> Submitted Official Documents
+          <h4 class="font-bold text-[#004d25] text-sm mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-file-pdf text-[#00A651]"></i> Submitted Official Documents
           </h4>
           <div id="dos-docs-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <!-- Injected via admin.js -->
@@ -375,13 +371,13 @@
         </div>
 
         <!-- Dossier Section 4: Evaluation & Scoring Rubric -->
-        <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-200">
+        <div class="bg-[#e6f7ee]/70 p-4 rounded-xl border border-[#a7e3c3]">
           <div class="flex items-center justify-between mb-3">
-            <h4 class="font-bold text-teal-950 text-sm flex items-center gap-2">
-              <i class="fa-solid fa-star text-amber-500"></i> PGME Candidate Evaluation Rubric
+            <h4 class="font-bold text-[#004d25] text-sm flex items-center gap-2">
+              <i class="fa-solid fa-star text-[#f5821f]"></i> PGME Candidate Evaluation Rubric
             </h4>
-            <div class="text-xs font-bold text-teal-900">
-              Total Score: <span id="rubric-total" class="font-mono text-base font-black text-amber-600">0 / 70</span>
+            <div class="text-xs font-bold text-[#004d25]">
+              Total Score: <span id="rubric-total" class="font-mono text-base font-black text-[#008741]">0 / 70</span>
             </div>
           </div>
 
@@ -411,15 +407,15 @@
         </div>
 
         <!-- Dossier Section 5: Decision & Interview Scheduling -->
-        <div class="bg-white p-4 rounded-xl border border-slate-200">
-          <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-gavel text-teal-700"></i> Application Status Decision &amp; Interview Call
+        <div class="bg-white p-4 rounded-xl border border-[#d6e7dd]">
+          <h4 class="font-bold text-[#004d25] text-sm mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-gavel text-[#00A651]"></i> Application Status Decision &amp; Interview Call
           </h4>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
             <div>
               <label class="form-label text-xs">Update Status <span class="req">*</span></label>
-              <select id="action-status-select" class="form-select text-xs font-bold text-teal-900">
+              <select id="action-status-select" class="form-select text-xs font-bold text-[#005a2b]">
                 <option value="Pending Review">Pending Review</option>
                 <option value="Under Review">Under Review</option>
                 <option value="Shortlisted">Shortlisted</option>
@@ -455,9 +451,9 @@
         <!-- Dossier Section 6: Committee Confidential Notes & Timeline -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Committee Notes -->
-          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <h4 class="font-bold text-slate-900 text-xs mb-2 flex items-center gap-1.5">
-              <i class="fa-solid fa-lock text-amber-600"></i> Internal PGME Confidential Notes
+          <div class="bg-[#f4faf6] p-4 rounded-xl border border-[#d6e7dd]">
+            <h4 class="font-bold text-[#004d25] text-xs mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-lock text-[#00A651]"></i> Internal PGME Confidential Notes
             </h4>
             <div id="dos-notes-list" class="max-h-48 overflow-y-auto mb-3">
               <!-- Populated via JS -->
@@ -471,9 +467,9 @@
           </div>
 
           <!-- Application Lifecycle Timeline -->
-          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <h4 class="font-bold text-slate-900 text-xs mb-2 flex items-center gap-1.5">
-              <i class="fa-solid fa-timeline text-teal-700"></i> Application History Timeline
+          <div class="bg-[#f4faf6] p-4 rounded-xl border border-[#d6e7dd]">
+            <h4 class="font-bold text-[#004d25] text-xs mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-timeline text-[#00A651]"></i> Application History Timeline
             </h4>
             <div id="dos-timeline-list" class="timeline max-h-48 overflow-y-auto">
               <!-- Populated via JS -->

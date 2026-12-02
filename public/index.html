@@ -18,26 +18,26 @@
   <!-- Custom SICHN Enterprise CSS -->
   <link rel="stylesheet" href="/css/custom.css">
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
+<body class="bg-[#f4faf6] text-[#0f2419] min-h-screen flex flex-col antialiased">
 
   <!-- Toast Container -->
   <div id="toast-container"></div>
 
   <!-- Government of Sindh Top Authority Bar -->
-  <div class="top-gov-bar py-1.5 px-4 sm:px-8 border-b border-teal-800">
+  <div class="top-gov-bar py-1.5 px-4 sm:px-8 border-b border-[#005a2b]">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between text-xs">
       <div class="flex items-center gap-3">
         <span class="inline-flex items-center gap-1.5 font-semibold">
-          <i class="fa-solid fa-star-and-crescent text-amber-400"></i> Government of Sindh
+          <i class="fa-solid fa-star-and-crescent text-[#86efac]"></i> Government of Sindh
         </span>
-        <span class="text-teal-300">|</span>
-        <span class="text-teal-100 hidden sm:inline">Sindh Institute Of Child Health & Neonatology </span>
+        <span class="text-emerald-300">|</span>
+        <span class="text-emerald-100 hidden sm:inline">Sindh Institute Of Child Health &amp; Neonatology</span>
       </div>
-      <div class="flex items-center gap-4 text-teal-200">
-        <span class="hidden md:inline"><i class="fa-solid fa-phone text-amber-400 mr-1"></i> Helpline: +92-21-00000000</span>
-        <span><i class="fa-solid fa-envelope text-amber-400 mr-1"></i> pgme@sichn.gov.pk</span>
-        <a href="/admin.html" class="bg-teal-900/80 hover:bg-teal-900 text-amber-300 font-bold px-2.5 py-0.5 rounded border border-amber-400/40 transition flex items-center gap-1">
-          <i class="fa-solid fa-shield-halved text-xs"></i> PGME Staff Login
+      <div class="flex items-center gap-4 text-emerald-100">
+        <span class="hidden md:inline"><i class="fa-solid fa-phone text-[#86efac] mr-1"></i> Helpline: +92-21-00000000</span>
+        <span><i class="fa-solid fa-envelope text-[#86efac] mr-1"></i> pgme@sichn.gov.pk</span>
+        <a href="/admin.html" class="bg-[#004d25] hover:bg-[#00A651] text-white font-bold px-2.5 py-0.5 rounded border border-[#4ade80]/50 transition flex items-center gap-1">
+          <i class="fa-solid fa-shield-halved text-xs"></i> PGME Admin Login
         </a>
       </div>
     </div>
@@ -51,13 +51,13 @@
       </div>
       <!-- Quick Navigation Tabs -->
       <nav class="flex items-center gap-2 sm:gap-3">
-        <button id="nav-apply-tab" class="px-4 py-2 text-sm font-bold rounded-lg bg-teal-800 text-white shadow-sm hover:bg-teal-900 transition flex items-center gap-2">
+        <button id="nav-apply-tab" class="px-4 py-2 text-sm font-bold rounded-lg bg-[#00A651] text-white shadow-sm hover:bg-[#008741] transition flex items-center gap-2">
           <i class="fa-solid fa-file-signature"></i> Apply Online
         </button>
-        <button id="nav-track-tab" class="px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition flex items-center gap-2">
+        <button id="nav-track-tab" class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#eef7f2] hover:bg-[#daf0e4] text-[#004d25] transition flex items-center gap-2">
           <i class="fa-solid fa-magnifying-glass"></i> Track Status
         </button>
-        <button id="nav-guide-tab" class="px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition hidden md:flex items-center gap-2">
+        <button id="nav-guide-tab" class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#eef7f2] hover:bg-[#daf0e4] text-[#004d25] transition hidden md:flex items-center gap-2">
           <i class="fa-solid fa-circle-info"></i> Instructions
         </button>
       </nav>
@@ -68,18 +68,18 @@
   <div class="notice-ticker py-2 px-4 sm:px-8 shadow-inner">
     <div class="max-w-7xl mx-auto flex items-center justify-between text-xs sm:text-sm">
       <div class="flex items-center gap-2 truncate">
-        <span class="bg-amber-600 text-white font-bold text-[10px] px-2 py-0.5 rounded uppercase tracking-wide shrink-0">Official Notice</span>
+        <span class="bg-[#00A651] text-white font-bold text-[10px] px-2 py-0.5 rounded uppercase tracking-wide shrink-0">Official Notice</span>
         <span class="truncate font-medium">SICHN PGME Online Internship Applications are officially open. Incomplete submissions without required PDF credentials will be disqualified.</span>
       </div>
-      <span class="text-xs font-bold text-amber-900 shrink-0 ml-4 hidden lg:inline">Screen Reader Support Enabled</span>
+      <span class="text-xs font-bold text-[#006b34] shrink-0 ml-4 hidden lg:inline">Screen Reader Support Enabled</span>
     </div>
   </div>
 
   <!-- Draft Restoration Alert (Dynamic) -->
-  <div id="draft-resume-banner" class="hidden bg-emerald-50 border-y border-emerald-200 py-2.5 px-4 sm:px-8 text-emerald-900 text-sm">
+  <div id="draft-resume-banner" class="hidden bg-[#e6f7ee] border-y border-[#a7e3c3] py-2.5 px-4 sm:px-8 text-[#004d25] text-sm">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2">
-        <i class="fa-solid fa-clock-rotate-left text-emerald-600 text-lg"></i>
+        <i class="fa-solid fa-clock-rotate-left text-[#00A651] text-lg"></i>
         <span>You have an unfinished application draft saved on <strong id="draft-timestamp">recently</strong>.</span>
       </div>
       <div class="flex items-center gap-2">
@@ -94,51 +94,51 @@
   </div>
 
   <!-- Hero & Program Overview (Visible in Apply mode) -->
-  <section id="hero-section" class="bg-gradient-to-b from-teal-900 to-teal-950 text-white py-10 px-4 sm:px-8 border-b-4 border-amber-500 shadow-md">
+  <section id="hero-section" class="bg-gradient-to-br from-[#006b34] via-[#005a2b] to-[#003b1c] text-white py-10 px-4 sm:px-8 border-b-4 border-[#00A651] shadow-md">
     <div class="max-w-7xl mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-8">
-          <div class="inline-flex items-center gap-2 bg-teal-800/80 border border-teal-600 text-amber-300 text-xs px-3 py-1 rounded-full font-bold mb-3 uppercase tracking-wider">
+          <div class="inline-flex items-center gap-2 bg-[#004d25]/90 border border-[#00A651] text-[#86efac] text-xs px-3 py-1 rounded-full font-bold mb-3 uppercase tracking-wider">
             <i class="fa-solid fa-graduation-cap"></i> SICHN PGME Internship Portal
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white mb-3">
             SINDH INSTITUTE OF CHILD HEALTH &amp; NEONATOLOGY
           </h1>
-          <p class="text-teal-100 text-base sm:text-lg font-light leading-relaxed mb-4">
+          <p class="text-emerald-100 text-base sm:text-lg font-light leading-relaxed mb-4">
             Online Internship Application for Medical, Nursing, Allied Health Sciences, Research, Administrative, and Biomedical disciplines.
           </p>
-          <div class="flex flex-wrap gap-4 text-xs sm:text-sm text-teal-200">
-            <div class="flex items-center gap-1.5 bg-teal-800/50 px-3 py-1.5 rounded-md border border-teal-700/50">
-              <i class="fa-solid fa-hospital text-amber-400"></i> 4 Regional Hospital Campuses
+          <div class="flex flex-wrap gap-4 text-xs sm:text-sm text-emerald-50">
+            <div class="flex items-center gap-1.5 bg-[#004d25]/70 px-3 py-1.5 rounded-md border border-[#00A651]/40">
+              <i class="fa-solid fa-hospital text-[#86efac]"></i> Regional Hospital Campuses
             </div>
-            <div class="flex items-center gap-1.5 bg-teal-800/50 px-3 py-1.5 rounded-md border border-teal-700/50">
-              <i class="fa-solid fa-baby text-amber-400"></i> Premier Level-III/IV NICU &amp; PICU
+            <div class="flex items-center gap-1.5 bg-[#004d25]/70 px-3 py-1.5 rounded-md border border-[#00A651]/40">
+              <i class="fa-solid fa-baby text-[#86efac]"></i> Premier Level-III/IV NICU &amp; PICU
             </div>
-            <div class="flex items-center gap-1.5 bg-teal-800/50 px-3 py-1.5 rounded-md border border-teal-700/50">
-              <i class="fa-solid fa-certificate text-amber-400"></i> Official PGME Certificate
+            <div class="flex items-center gap-1.5 bg-[#004d25]/70 px-3 py-1.5 rounded-md border border-[#00A651]/40">
+              <i class="fa-solid fa-certificate text-[#86efac]"></i> Official PGME Certificate
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-4 bg-teal-800/60 p-5 rounded-2xl border border-teal-700/70 backdrop-blur-sm shadow-lg text-sm">
+        <div class="lg:col-span-4 bg-[#004d25]/75 p-5 rounded-2xl border border-[#00A651]/60 backdrop-blur-sm shadow-lg text-sm">
           <h2 class="font-bold text-white text-base mb-2 flex items-center gap-2">
-            <i class="fa-solid fa-clipboard-list text-amber-400"></i> Instructions Summary
+            <i class="fa-solid fa-clipboard-list text-[#86efac]"></i> Instructions Summary
           </h2>
-          <ul class="space-y-1.5 text-xs text-teal-100">
+          <ul class="space-y-1.5 text-xs text-emerald-100">
             <li class="flex items-start gap-2">
-              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <i class="fa-solid fa-check text-[#4ade80] mt-0.5"></i>
               <span>Complete all mandatory fields marked with an asterisk (*).</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <i class="fa-solid fa-check text-[#4ade80] mt-0.5"></i>
               <span>Information must match official CNIC &amp; university transcripts.</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <i class="fa-solid fa-check text-[#4ade80] mt-0.5"></i>
               <span>Upload clear PDF documents (Max 8MB per file).</span>
             </li>
             <li class="flex items-start gap-2">
-              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <i class="fa-solid fa-check text-[#4ade80] mt-0.5"></i>
               <span>Applications will be evaluated by the PGME Selection Committee.</span>
             </li>
           </ul>
@@ -196,7 +196,7 @@
               <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 1 – Personal Information</h2>
               <p class="text-xs text-slate-500 mt-1">Provide your legal identity information as it appears on your CNIC / B-Form.</p>
             </div>
-            <i class="fa-solid fa-user-doctor text-3xl text-teal-700/30 hidden sm:block"></i>
+            <i class="fa-solid fa-user-doctor text-3xl text-[#00A651]/35 hidden sm:block"></i>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -216,7 +216,7 @@
             <!-- CNIC / B-Form Number -->
             <div>
               <label for="cnic" class="form-label">CNIC / B-Form Number <span class="req">*</span></label>
-              <input type="text" id="cnic" class="form-control font-mono" placeholder="42101-1234567-1" maxlength="15">
+              <input type="text" id="cnic" class="form-control font-mono" placeholder="42101-XXXXXXX-1" maxlength="15">
               <div class="form-hint">13 digits standard Pakistani identity format.</div>
             </div>
 
@@ -262,8 +262,8 @@
             <div class="md:col-span-2">
               <div class="flex items-center justify-between mb-1">
                 <label for="current_address" class="form-label mb-0">Current Residential Address <span class="req">*</span></label>
-                <label class="inline-flex items-center gap-1.5 text-xs text-teal-800 font-semibold cursor-pointer">
-                  <input type="checkbox" id="same_address" class="rounded text-teal-600 focus:ring-teal-500"> Same as Permanent Address
+                <label class="inline-flex items-center gap-1.5 text-xs text-[#006b34] font-semibold cursor-pointer">
+                  <input type="checkbox" id="same_address" class="rounded text-[#00A651] focus:ring-[#00A651]"> Same as Permanent Address
                 </label>
               </div>
               <textarea id="current_address" rows="2" class="form-control" placeholder="Hostel / Current residence in Sindh or elsewhere"></textarea>
@@ -306,7 +306,7 @@
               <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 2 – Academic Information</h2>
               <p class="text-xs text-slate-500 mt-1">Enter your highest academic credentials and educational institution details.</p>
             </div>
-            <i class="fa-solid fa-book-medical text-3xl text-teal-700/30 hidden sm:block"></i>
+            <i class="fa-solid fa-book-medical text-3xl text-[#00A651]/35 hidden sm:block"></i>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -437,14 +437,14 @@
               <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 3 – Internship Details</h2>
               <p class="text-xs text-slate-500 mt-1">Select your discipline, department preference, and hospital location within SICHN network.</p>
             </div>
-            <i class="fa-solid fa-stethoscope text-3xl text-teal-700/30 hidden sm:block"></i>
+            <i class="fa-solid fa-stethoscope text-3xl text-[#00A651]/35 hidden sm:block"></i>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- Internship Category -->
             <div class="md:col-span-2">
               <label for="category" class="form-label">Internship Category <span class="req">*</span></label>
-              <select id="category" class="form-select font-semibold text-teal-900 bg-teal-50/50">
+              <select id="category" class="form-select font-semibold text-[#004d25] bg-[#e6f7ee]/60">
                 <option value="">-- Select Category --</option>
                 <option value="Medical Students">1. Medical Students (MBBS / House Officers / Electives)</option>
                 <option value="Nursing Students">2. Nursing Students (BSN / Post-RN / General Nursing)</option>
@@ -545,7 +545,7 @@
               <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 4 – Document Upload</h2>
               <p class="text-xs text-slate-500 mt-1">Upload clear, legible supporting documents. PDF format is strongly recommended (JPG/PNG also accepted, max 8MB each).</p>
             </div>
-            <i class="fa-solid fa-file-arrow-up text-3xl text-teal-700/30 hidden sm:block"></i>
+            <i class="fa-solid fa-file-arrow-up text-3xl text-[#00A651]/35 hidden sm:block"></i>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -643,23 +643,23 @@
               <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 5 – Declaration</h2>
               <p class="text-xs text-slate-500 mt-1">Review the legal undertaking of the Sindh Institute of Child Health &amp; Neonatology.</p>
             </div>
-            <i class="fa-solid fa-scale-balanced text-3xl text-teal-700/30 hidden sm:block"></i>
+            <i class="fa-solid fa-scale-balanced text-3xl text-[#00A651]/35 hidden sm:block"></i>
           </div>
 
           <!-- Declaration Text Box -->
-          <div class="bg-amber-50/70 border-l-4 border-amber-600 p-5 rounded-r-xl mb-6">
-            <h3 class="font-bold text-amber-900 text-sm mb-2 flex items-center gap-2">
-              <i class="fa-solid fa-circle-exclamation text-amber-700"></i> Official SICHN Applicant Undertaking
+          <div class="bg-[#e6f7ee] border-l-4 border-[#00A651] p-5 rounded-r-xl mb-6">
+            <h3 class="font-bold text-[#004d25] text-sm mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-circle-exclamation text-[#008741]"></i> Official SICHN Applicant Undertaking
             </h3>
-            <p class="text-slate-800 text-sm leading-relaxed italic">
+            <p class="text-[#0f2419] text-sm leading-relaxed italic">
               "I hereby declare that all information provided in this application is true and correct to the best of my knowledge. I understand that any false or misleading information may result in rejection of my application. I authorize SICHN to verify my academic credentials and submitted documents."
             </p>
           </div>
 
           <!-- Checkbox Confirmation -->
-          <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl mb-6">
+          <div class="p-4 bg-[#f4faf6] border border-[#cce5d7] rounded-xl mb-6">
             <label class="flex items-start gap-3 cursor-pointer">
-              <input type="checkbox" id="declaration_agreed" class="mt-1 h-5 w-5 text-teal-700 rounded border-slate-300 focus:ring-teal-500">
+              <input type="checkbox" id="declaration_agreed" class="mt-1 h-5 w-5 text-[#00A651] rounded border-[#a7e3c3] focus:ring-[#00A651]">
               <span class="text-sm font-semibold text-slate-800">
                 I agree and confirm that the information provided is correct and complete. <span class="req">*</span>
               </span>
@@ -701,17 +701,17 @@
               <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Section 6 – Final Submission &amp; Review</h2>
               <p class="text-xs text-slate-500 mt-1">Please review all information and uploaded documents before submitting your application. Once submitted, your application will be forwarded to the PGME Department for review.</p>
             </div>
-            <i class="fa-solid fa-clipboard-check text-3xl text-teal-700/30 hidden sm:block"></i>
+            <i class="fa-solid fa-clipboard-check text-3xl text-[#00A651]/35 hidden sm:block"></i>
           </div>
 
           <div class="space-y-6">
             <!-- Review 1: Personal -->
-            <div class="border rounded-xl p-4 bg-white shadow-sm">
-              <div class="flex items-center justify-between border-b pb-2 mb-3">
-                <h3 class="font-bold text-teal-900 text-sm flex items-center gap-2">
-                  <i class="fa-solid fa-user text-teal-700"></i> Personal Information
+            <div class="border border-[#d6e7dd] rounded-xl p-4 bg-white shadow-sm">
+              <div class="flex items-center justify-between border-b border-[#e6f2eb] pb-2 mb-3">
+                <h3 class="font-bold text-[#004d25] text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-user text-[#00A651]"></i> Personal Information
                 </h3>
-                <a href="#" class="text-xs text-teal-700 font-bold hover:underline btn-jump-step" data-step="1">Edit</a>
+                <a href="#" class="text-xs text-[#008741] font-bold hover:underline btn-jump-step" data-step="1">Edit</a>
               </div>
               <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                 <div><span class="text-slate-500 block">Full Name:</span> <strong id="rev_full_name">-</strong></div>
@@ -726,52 +726,52 @@
             </div>
 
             <!-- Review 2: Academic -->
-            <div class="border rounded-xl p-4 bg-white shadow-sm">
-              <div class="flex items-center justify-between border-b pb-2 mb-3">
-                <h3 class="font-bold text-teal-900 text-sm flex items-center gap-2">
-                  <i class="fa-solid fa-graduation-cap text-teal-700"></i> Academic Information
+            <div class="border border-[#d6e7dd] rounded-xl p-4 bg-white shadow-sm">
+              <div class="flex items-center justify-between border-b border-[#e6f2eb] pb-2 mb-3">
+                <h3 class="font-bold text-[#004d25] text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-graduation-cap text-[#00A651]"></i> Academic Information
                 </h3>
-                <a href="#" class="text-xs text-teal-700 font-bold hover:underline btn-jump-step" data-step="2">Edit</a>
+                <a href="#" class="text-xs text-[#008741] font-bold hover:underline btn-jump-step" data-step="2">Edit</a>
               </div>
               <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                 <div><span class="text-slate-500 block">Qualification:</span> <strong id="rev_qualification">-</strong></div>
                 <div><span class="text-slate-500 block">Degree / Program:</span> <strong id="rev_degree">-</strong></div>
                 <div><span class="text-slate-500 block">Institute:</span> <strong id="rev_institute">-</strong></div>
                 <div><span class="text-slate-500 block">Years:</span> <span id="rev_duration">-</span></div>
-                <div><span class="text-slate-500 block">Marks / CGPA:</span> <strong id="rev_marks" class="text-teal-800 font-bold">-</strong></div>
+                <div><span class="text-slate-500 block">Marks / CGPA:</span> <strong id="rev_marks" class="text-[#008741] font-bold">-</strong></div>
                 <div><span class="text-slate-500 block">Currently Enrolled:</span> <span id="rev_enrolled">-</span></div>
               </div>
             </div>
 
             <!-- Review 3: Internship -->
-            <div class="border rounded-xl p-4 bg-white shadow-sm">
-              <div class="flex items-center justify-between border-b pb-2 mb-3">
-                <h3 class="font-bold text-teal-900 text-sm flex items-center gap-2">
-                  <i class="fa-solid fa-stethoscope text-teal-700"></i> Internship Preferences
+            <div class="border border-[#d6e7dd] rounded-xl p-4 bg-white shadow-sm">
+              <div class="flex items-center justify-between border-b border-[#e6f2eb] pb-2 mb-3">
+                <h3 class="font-bold text-[#004d25] text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-stethoscope text-[#00A651]"></i> Internship Preferences
                 </h3>
-                <a href="#" class="text-xs text-teal-700 font-bold hover:underline btn-jump-step" data-step="3">Edit</a>
+                <a href="#" class="text-xs text-[#008741] font-bold hover:underline btn-jump-step" data-step="3">Edit</a>
               </div>
               <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                 <div><span class="text-slate-500 block">Category:</span> <strong id="rev_category">-</strong></div>
-                <div><span class="text-slate-500 block">Department:</span> <strong id="rev_dept" class="text-teal-900">-</strong></div>
+                <div><span class="text-slate-500 block">Department:</span> <strong id="rev_dept" class="text-[#005a2b]">-</strong></div>
                 <div><span class="text-slate-500 block">Hospital Location:</span> <strong id="rev_location">-</strong></div>
                 <div><span class="text-slate-500 block">Duration:</span> <span id="rev_intern_duration">-</span></div>
                 <div><span class="text-slate-500 block">Starting Date:</span> <span id="rev_start_date">-</span></div>
                 <div><span class="text-slate-500 block">Prior Internship:</span> <span id="rev_prev_intern">-</span></div>
-                <div class="col-span-3 mt-2 bg-slate-50 p-2.5 rounded-lg border">
+                <div class="col-span-3 mt-2 bg-[#f4faf6] p-2.5 rounded-lg border border-[#d6e7dd]">
                   <span class="text-slate-500 block font-semibold mb-1">Why do you want to join SICHN?</span>
-                  <p id="rev_why_join" class="text-slate-800 italic">-</p>
+                  <p id="rev_why_join" class="text-[#0f2419] italic">-</p>
                 </div>
               </div>
             </div>
 
             <!-- Review 4: Documents -->
-            <div class="border rounded-xl p-4 bg-white shadow-sm">
-              <div class="flex items-center justify-between border-b pb-2 mb-3">
-                <h3 class="font-bold text-teal-900 text-sm flex items-center gap-2">
-                  <i class="fa-solid fa-file-pdf text-teal-700"></i> Uploaded Documents
+            <div class="border border-[#d6e7dd] rounded-xl p-4 bg-white shadow-sm">
+              <div class="flex items-center justify-between border-b border-[#e6f2eb] pb-2 mb-3">
+                <h3 class="font-bold text-[#004d25] text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-file-pdf text-[#00A651]"></i> Uploaded Documents
                 </h3>
-                <a href="#" class="text-xs text-teal-700 font-bold hover:underline btn-jump-step" data-step="4">Edit</a>
+                <a href="#" class="text-xs text-[#008741] font-bold hover:underline btn-jump-step" data-step="4">Edit</a>
               </div>
               <div id="rev_documents_list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <!-- Injected via JS -->
@@ -779,11 +779,11 @@
             </div>
 
             <!-- Review 5: Declaration -->
-            <div class="border rounded-xl p-4 bg-emerald-50/50 border-emerald-200 text-xs">
+            <div class="border rounded-xl p-4 bg-[#e6f7ee]/70 border-[#a7e3c3] text-xs">
               <div class="flex items-center justify-between">
                 <div>
                   <span class="text-slate-500 block">Electronic Signature:</span>
-                  <strong id="rev_signature" class="font-serif text-sm text-teal-950">-</strong>
+                  <strong id="rev_signature" class="font-serif text-sm text-[#004d25]">-</strong>
                 </div>
                 <div class="text-right">
                   <span class="text-slate-500 block">Date of Declaration:</span>
@@ -809,7 +809,7 @@
       <div id="step-7" class="wizard-section hidden">
         <div class="max-w-4xl mx-auto">
           <!-- Success Alert -->
-          <div class="bg-emerald-600 text-white p-6 rounded-2xl shadow-lg mb-8 text-center no-print">
+          <div class="bg-gradient-to-br from-[#008741] to-[#005a2b] text-white p-6 rounded-2xl shadow-lg mb-8 text-center no-print border border-[#00A651]">
             <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
               <i class="fa-solid fa-check text-3xl text-white"></i>
             </div>
@@ -817,14 +817,14 @@
             <p class="text-emerald-100 text-sm max-w-xl mx-auto">
               Your internship application has been officially logged in the SICHN Postgraduate Medical Education (PGME) registry.
             </p>
-            <div class="mt-4 inline-block bg-white text-teal-900 font-mono text-lg font-extrabold px-6 py-2 rounded-xl shadow">
+            <div class="mt-4 inline-block bg-white text-[#005a2b] font-mono text-lg font-extrabold px-6 py-2 rounded-xl shadow">
               Tracking ID: <span id="success_tracking_id">SICHN-2026-XXXXX</span>
             </div>
             <div class="mt-4 flex flex-wrap justify-center gap-3">
               <button id="btn-print-slip" class="btn btn-gold btn-sm px-4 py-2 font-bold shadow">
                 <i class="fa-solid fa-print"></i> Print Official Application Slip
               </button>
-              <button onclick="window.location.hash='#track'; location.reload();" class="btn btn-secondary btn-sm px-4 py-2 font-bold">
+              <button onclick="const tid=document.getElementById('success_tracking_id').textContent; document.getElementById('nav-track-tab').click(); document.getElementById('track_id_input').value=tid;" class="btn btn-secondary btn-sm px-4 py-2 font-bold">
                 <i class="fa-solid fa-magnifying-glass"></i> Track Status
               </button>
             </div>
@@ -839,23 +839,23 @@
               </div>
               <div class="flex items-center gap-4">
                 <div class="qr-code-box">
-                  <i class="fa-solid fa-qrcode text-4xl text-teal-900 mb-1"></i>
-                  <span class="text-[9px] font-mono text-teal-800 font-bold uppercase">Official Slip</span>
+                  <i class="fa-solid fa-qrcode text-4xl text-[#005a2b] mb-1"></i>
+                  <span class="text-[9px] font-mono text-[#008741] font-bold uppercase">Official Slip</span>
                 </div>
               </div>
             </div>
 
             <!-- Title & Barcode -->
-            <div class="flex items-center justify-between border-b pb-3 mb-4">
+            <div class="flex items-center justify-between border-b border-[#d6e7dd] pb-3 mb-4">
               <div>
-                <h3 class="text-base font-extrabold text-teal-900 uppercase tracking-wide">
+                <h3 class="text-base font-extrabold text-[#004d25] uppercase tracking-wide">
                   Candidate Application Acknowledgement Slip
                 </h3>
-                <span class="text-xs text-slate-500">Postgraduate Medical Education (PGME) Department • Winter/Spring 2026</span>
+                <span class="text-xs text-[#475e52]">Postgraduate Medical Education (PGME) Department &bull; Winter/Spring 2026</span>
               </div>
               <div class="text-right">
                 <div class="barcode-strip"></div>
-                <div class="text-[10px] font-mono font-bold text-slate-700" id="slip_barcode_id">SICHN-2026-XXXXX</div>
+                <div class="text-[10px] font-mono font-bold text-[#0f2419]" id="slip_barcode_id">SICHN-2026-XXXXX</div>
               </div>
             </div>
 
@@ -864,7 +864,7 @@
               <tbody>
                 <tr>
                   <th>Application Tracking ID</th>
-                  <td class="font-mono font-bold text-teal-800 text-base" id="slip_tracking_id">-</td>
+                  <td class="font-mono font-bold text-[#008741] text-base" id="slip_tracking_id">-</td>
                   <th>Submission Timestamp</th>
                   <td class="text-xs font-mono" id="slip_timestamp">-</td>
                 </tr>
@@ -878,11 +878,11 @@
                   <th>CNIC / B-Form Number</th>
                   <td class="font-mono" id="slip_cnic">-</td>
                   <th>Internship Category</th>
-                  <td class="font-semibold text-teal-800" id="slip_category">-</td>
+                  <td class="font-semibold text-[#006b34]" id="slip_category">-</td>
                 </tr>
                 <tr>
                   <th>Preferred Department</th>
-                  <td class="font-bold text-slate-800" id="slip_dept">-</td>
+                  <td class="font-bold text-[#0f2419]" id="slip_dept">-</td>
                   <th>Hospital Location</th>
                   <td id="slip_location">-</td>
                 </tr>
@@ -902,11 +902,11 @@
             </table>
 
             <!-- Instructions for Candidate -->
-            <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg mb-6 text-xs text-slate-700">
-              <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
-                <i class="fa-solid fa-circle-info text-teal-700"></i> Next Steps &amp; Selection Instructions:
+            <div class="bg-[#f4faf6] border border-[#d6e7dd] p-4 rounded-lg mb-6 text-xs text-[#133020]">
+              <h4 class="font-bold text-[#004d25] mb-1 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-info text-[#00A651]"></i> Next Steps &amp; Selection Instructions:
               </h4>
-              <ol class="list-decimal list-inside space-y-1 text-slate-600">
+              <ol class="list-decimal list-inside space-y-1 text-[#475e52]">
                 <li>Keep this Tracking ID confidential. You will need it to track your application on the portal.</li>
                 <li>The PGME Selection Board will verify all submitted documents against university registries.</li>
                 <li>Shortlisted applicants will receive interview/test invitations via SMS and email.</li>
@@ -915,16 +915,16 @@
             </div>
 
             <!-- Signature & Seal Blocks -->
-            <div class="grid grid-cols-2 gap-8 pt-8 border-t border-slate-200 text-xs">
+            <div class="grid grid-cols-2 gap-8 pt-8 border-t border-[#d6e7dd] text-xs">
               <div class="text-center">
-                <div class="font-serif italic text-base border-b border-slate-400 pb-1 mx-8 text-slate-800" id="slip_signature">-</div>
-                <div class="font-bold text-slate-600 mt-1">Applicant's Electronic Signature</div>
+                <div class="font-serif italic text-base border-b border-slate-400 pb-1 mx-8 text-[#0f2419]" id="slip_signature">-</div>
+                <div class="font-bold text-[#475e52] mt-1">Applicant's Electronic Signature</div>
               </div>
               <div class="text-center">
-                <div class="border-b border-slate-400 pb-1 mx-8 font-serif font-bold text-teal-900">
+                <div class="border-b border-slate-400 pb-1 mx-8 font-serif font-bold text-[#004d25]">
                   Director PGME
                 </div>
-                <div class="font-bold text-slate-600 mt-1">Sindh Institute of Child Health &amp; Neonatology</div>
+                <div class="font-bold text-[#475e52] mt-1">Sindh Institute of Child Health &amp; Neonatology</div>
               </div>
             </div>
           </div>
@@ -938,17 +938,17 @@
       <div class="max-w-3xl mx-auto">
         <div class="form-card">
           <div class="text-center max-w-lg mx-auto mb-6">
-            <div class="w-12 h-12 bg-teal-100 text-teal-800 rounded-full flex items-center justify-center mx-auto mb-2 text-xl">
+            <div class="w-12 h-12 bg-[#e6f7ee] text-[#008741] border border-[#a7e3c3] rounded-full flex items-center justify-center mx-auto mb-2 text-xl">
               <i class="fa-solid fa-magnifying-glass"></i>
             </div>
-            <h2 class="text-2xl font-bold text-slate-800">Track Internship Application</h2>
-            <p class="text-xs text-slate-500 mt-1">Enter your SICHN Tracking ID and your CNIC or Mobile number to check real-time review status.</p>
+            <h2 class="text-2xl font-bold text-[#004d25]">Track Internship Application</h2>
+            <p class="text-xs text-[#475e52] mt-1">Enter your SICHN Tracking ID and your CNIC or Mobile number to check real-time review status.</p>
           </div>
 
           <form id="track-form" class="space-y-4">
             <div>
               <label for="track_id_input" class="form-label">SICHN Tracking ID <span class="req">*</span></label>
-              <input type="text" id="track_id_input" class="form-control font-mono font-bold text-teal-800" placeholder="e.g. SICHN-2026-10492" required>
+              <input type="text" id="track_id_input" class="form-control font-mono font-bold text-[#006b34]" placeholder="e.g. SICHN-2026-10492" required>
             </div>
 
             <div>
@@ -962,12 +962,12 @@
           </form>
 
           <!-- Dynamic Tracking Results -->
-          <div id="track-results" class="hidden mt-8 pt-6 border-t border-slate-200">
+          <div id="track-results" class="hidden mt-8 pt-6 border-t border-[#d6e7dd]">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <span class="text-xs text-slate-400 block font-mono" id="trk-id">SICHN-2026-XXXXX</span>
-                <h3 class="text-lg font-bold text-slate-800" id="trk-name">Dr. Candidate Name</h3>
-                <span class="text-xs text-slate-500">Father's Name: <span id="trk-father">-</span> | CNIC: <span id="trk-cnic" class="font-mono">-</span></span>
+                <span class="text-xs text-[#546e5f] block font-mono" id="trk-id">SICHN-2026-XXXXX</span>
+                <h3 class="text-lg font-bold text-[#0f2419]" id="trk-name">Dr. Candidate Name</h3>
+                <span class="text-xs text-[#475e52]">Father's Name: <span id="trk-father">-</span> | CNIC: <span id="trk-cnic" class="font-mono">-</span></span>
               </div>
               <div>
                 <span id="trk-status-badge" class="badge-status badge-pending">Pending Review</span>
@@ -975,25 +975,25 @@
             </div>
 
             <!-- Interview Call Alert (if scheduled) -->
-            <div id="trk-interview-box" class="hidden mb-5 bg-teal-50 border-l-4 border-teal-600 p-4 rounded-r-lg">
-              <h4 class="font-bold text-teal-900 text-sm flex items-center gap-2 mb-1">
-                <i class="fa-solid fa-calendar-check text-teal-700"></i> Interview Scheduled
+            <div id="trk-interview-box" class="hidden mb-5 bg-[#e6f7ee] border-l-4 border-[#00A651] p-4 rounded-r-lg">
+              <h4 class="font-bold text-[#004d25] text-sm flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-calendar-check text-[#008741]"></i> Interview Scheduled
               </h4>
-              <p class="text-xs text-teal-800">
+              <p class="text-xs text-[#005a2b]">
                 You have been shortlisted! Interview Date: <strong id="trk-interview-time">-</strong>. Venue: <strong id="trk-interview-venue">-</strong>. Please bring your original documents.
               </p>
             </div>
 
             <!-- Details Summary -->
-            <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs mb-5">
-              <div><span class="text-slate-500">Category:</span> <strong id="trk-category">-</strong></div>
-              <div><span class="text-slate-500">Department:</span> <strong id="trk-dept" class="text-teal-800">-</strong></div>
-              <div><span class="text-slate-500">Hospital:</span> <strong id="trk-location">-</strong></div>
-              <div><span class="text-slate-500">Remarks:</span> <span id="trk-remarks" class="italic text-slate-700">-</span></div>
+            <div class="grid grid-cols-2 gap-3 bg-[#f4faf6] p-3.5 rounded-xl border border-[#d6e7dd] text-xs mb-5">
+              <div><span class="text-[#546e5f]">Category:</span> <strong id="trk-category">-</strong></div>
+              <div><span class="text-[#546e5f]">Department:</span> <strong id="trk-dept" class="text-[#006b34]">-</strong></div>
+              <div><span class="text-[#546e5f]">Hospital:</span> <strong id="trk-location">-</strong></div>
+              <div><span class="text-[#546e5f]">Remarks:</span> <span id="trk-remarks" class="italic text-[#133020]">-</span></div>
             </div>
 
             <!-- Timeline -->
-            <h4 class="font-bold text-slate-800 text-sm mb-3">Application Progress History</h4>
+            <h4 class="font-bold text-[#004d25] text-sm mb-3">Application Progress History</h4>
             <div id="trk-timeline-list" class="timeline">
               <!-- Dynamically populated -->
             </div>
@@ -1006,42 +1006,42 @@
     <div id="view-guide" class="hidden">
       <div class="max-w-4xl mx-auto space-y-6">
         <div class="form-card">
-          <h2 class="text-2xl font-bold text-slate-800 mb-2">PGME Internship Handbook &amp; Guidelines</h2>
-          <p class="text-slate-600 text-sm leading-relaxed mb-6">
+          <h2 class="text-2xl font-bold text-[#004d25] mb-2">PGME Internship Handbook &amp; Guidelines</h2>
+          <p class="text-[#475e52] text-sm leading-relaxed mb-6">
             The Sindh Institute of Child Health &amp; Neonatology (SICHN) is an autonomous government institution dedicated to excellence in pediatric and neonatal healthcare, medical education, and biomedical research across Sindh.
           </p>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-700">
-            <div class="p-4 bg-teal-50/50 rounded-xl border border-teal-200">
-              <h3 class="font-bold text-teal-900 text-sm mb-2 flex items-center gap-2">
-                <i class="fa-solid fa-user-graduate text-teal-700"></i> 1. Medical Candidates (MBBS)
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#133020]">
+            <div class="p-4 bg-[#e6f7ee]/70 rounded-xl border border-[#a7e3c3]">
+              <h3 class="font-bold text-[#004d25] text-sm mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-user-graduate text-[#00A651]"></i> 1. Medical Candidates (MBBS)
               </h3>
               <p class="leading-relaxed">
                 Eligible students include 4th/final year medical students and fresh MBBS graduates seeking house-officership or observerships in NICU, PICU, Pediatric Emergency, Pediatric Cardiology, or General Pediatrics.
               </p>
             </div>
 
-            <div class="p-4 bg-teal-50/50 rounded-xl border border-teal-200">
-              <h3 class="font-bold text-teal-900 text-sm mb-2 flex items-center gap-2">
-                <i class="fa-solid fa-user-nurse text-teal-700"></i> 2. Nursing Students &amp; Graduates
+            <div class="p-4 bg-[#e6f7ee]/70 rounded-xl border border-[#a7e3c3]">
+              <h3 class="font-bold text-[#004d25] text-sm mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-user-nurse text-[#00A651]"></i> 2. Nursing Students &amp; Graduates
               </h3>
               <p class="leading-relaxed">
                 Registered nurses and BSN students receive hands-on bedside training in neonatal intensive therapy, ventilator care, and emergency pediatric triage under experienced pediatric nurse leaders.
               </p>
             </div>
 
-            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-              <h3 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
-                <i class="fa-solid fa-microscope text-teal-700"></i> 3. Allied Health Sciences
+            <div class="p-4 bg-[#f4faf6] rounded-xl border border-[#d6e7dd]">
+              <h3 class="font-bold text-[#004d25] text-sm mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-microscope text-[#00A651]"></i> 3. Allied Health Sciences
               </h3>
               <p class="leading-relaxed">
                 Positions in Clinical Pathology, Molecular Biology, Diagnostic Radiology, Doctor of Physical Therapy (Pediatric Rehab), Clinical Pharmacy, and Respiratory Therapy.
               </p>
             </div>
 
-            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-              <h3 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
-                <i class="fa-solid fa-chart-line text-teal-700"></i> 4. Research &amp; Administration
+            <div class="p-4 bg-[#f4faf6] rounded-xl border border-[#d6e7dd]">
+              <h3 class="font-bold text-[#004d25] text-sm mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-chart-line text-[#00A651]"></i> 4. Research &amp; Administration
               </h3>
               <p class="leading-relaxed">
                 Opportunities in Clinical Epidemiology, Child Health Public Health Surveillance, Hospital Administration, Health Informatics (Telemedicine/EHR), and Hospital Quality.
@@ -1055,39 +1055,39 @@
   </main>
 
   <!-- Institutional Footer -->
-  <footer class="bg-slate-900 text-slate-300 py-10 px-4 sm:px-8 border-t-4 border-teal-700 mt-12 text-xs">
+  <footer class="bg-[#003319] text-emerald-100 py-10 px-4 sm:px-8 border-t-4 border-[#00A651] mt-12 text-xs">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
       <div class="md:col-span-2">
         <div class="flex items-center gap-2 text-white font-bold text-base mb-2">
-          <i class="fa-solid fa-hospital text-teal-400"></i> SINDH INSTITUTE OF CHILD HEALTH &amp; NEONATOLOGY
+          <i class="fa-solid fa-hospital text-[#4ade80]"></i> SINDH INSTITUTE OF CHILD HEALTH &amp; NEONATOLOGY
         </div>
-        <p class="text-slate-400 leading-relaxed text-xs mb-3">
+        <p class="text-emerald-200/80 leading-relaxed text-xs mb-3">
           SICHN is a premier autonomous public sector pediatric institute established by the Government of Sindh to advance neonatal survival and pediatric healthcare.
         </p>
-        <div class="text-slate-400">
+        <div class="text-emerald-200/90">
           <strong>PGME Secretariat:</strong> 2nd Floor, SICHN Main Complex, Plot 39/1, Sector 23, Korangi Industrial Area, Karachi, Pakistan.
         </div>
       </div>
 
       <div>
         <h4 class="text-white font-bold mb-3 uppercase tracking-wider text-xs">Quick Links</h4>
-        <ul class="space-y-1.5 text-slate-400">
-          <li><a href="#" class="hover:text-teal-300" onclick="document.getElementById('nav-apply-tab').click(); return false;">Apply Online</a></li>
-          <li><a href="#" class="hover:text-teal-300" onclick="document.getElementById('nav-track-tab').click(); return false;">Track Application</a></li>
-          <li><a href="#" class="hover:text-teal-300" onclick="document.getElementById('nav-guide-tab').click(); return false;">Guidelines &amp; FAQ</a></li>
-          <li><a href="/admin.html" class="hover:text-teal-300">PGME Staff Portal</a></li>
+        <ul class="space-y-1.5 text-emerald-200/80">
+          <li><a href="#" class="hover:text-[#86efac]" onclick="document.getElementById('nav-apply-tab').click(); return false;">Apply Online</a></li>
+          <li><a href="#" class="hover:text-[#86efac]" onclick="document.getElementById('nav-track-tab').click(); return false;">Track Application</a></li>
+          <li><a href="#" class="hover:text-[#86efac]" onclick="document.getElementById('nav-guide-tab').click(); return false;">Guidelines &amp; FAQ</a></li>
+          <li><a href="/admin.html" class="hover:text-[#86efac]">PGME Staff Portal</a></li>
         </ul>
       </div>
 
       <div>
         <h4 class="text-white font-bold mb-3 uppercase tracking-wider text-xs">Support &amp; Verification</h4>
-        <p class="text-slate-400 mb-2">For application verification or inquiries regarding the internship process:</p>
-        <p class="text-teal-400 font-semibold"><i class="fa-solid fa-envelope mr-1"></i> pgme@sichn.gov.pk</p>
-        <p class="text-teal-400 font-semibold"><i class="fa-solid fa-phone mr-1"></i> +92-21-000000</p>
+        <p class="text-emerald-200/80 mb-2">For application verification or inquiries regarding the internship process:</p>
+        <p class="text-[#4ade80] font-semibold"><i class="fa-solid fa-envelope mr-1"></i> pgme@sichn.gov.pk</p>
+        <p class="text-[#4ade80] font-semibold"><i class="fa-solid fa-phone mr-1"></i> +92-21-000000</p>
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto border-t border-slate-800 mt-8 pt-4 flex flex-wrap justify-between items-center text-slate-500 text-[11px]">
+    <div class="max-w-7xl mx-auto border-t border-[#005a2b] mt-8 pt-4 flex flex-wrap justify-between items-center text-emerald-300/70 text-[11px]">
       <div>
         &copy; 2026 Sindh Institute of Child Health &amp; Neonatology (SICHN). All Rights Reserved.
       </div>
@@ -1099,14 +1099,17 @@
 
   <!-- Tab Switching Handler Script -->
   <script>
+    const TAB_ACTIVE_CLASS = 'px-4 py-2 text-sm font-bold rounded-lg bg-[#00A651] text-white shadow-sm hover:bg-[#008741] transition flex items-center gap-2';
+    const TAB_IDLE_CLASS = 'px-4 py-2 text-sm font-semibold rounded-lg bg-[#eef7f2] hover:bg-[#daf0e4] text-[#004d25] transition flex items-center gap-2';
+
     document.getElementById('nav-apply-tab')?.addEventListener('click', () => {
       document.getElementById('view-apply').classList.remove('hidden');
       document.getElementById('view-track').classList.add('hidden');
       document.getElementById('view-guide').classList.add('hidden');
       document.getElementById('hero-section').classList.remove('hidden');
-      document.getElementById('nav-apply-tab').className = 'px-4 py-2 text-sm font-bold rounded-lg bg-teal-800 text-white shadow-sm hover:bg-teal-900 transition flex items-center gap-2';
-      document.getElementById('nav-track-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition flex items-center gap-2';
-      document.getElementById('nav-guide-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition hidden md:flex items-center gap-2';
+      document.getElementById('nav-apply-tab').className = TAB_ACTIVE_CLASS;
+      document.getElementById('nav-track-tab').className = TAB_IDLE_CLASS;
+      document.getElementById('nav-guide-tab').className = TAB_IDLE_CLASS.replace('flex items-center', 'hidden md:flex items-center');
     });
 
     document.getElementById('nav-track-tab')?.addEventListener('click', () => {
@@ -1114,9 +1117,9 @@
       document.getElementById('view-track').classList.remove('hidden');
       document.getElementById('view-guide').classList.add('hidden');
       document.getElementById('hero-section').classList.add('hidden');
-      document.getElementById('nav-track-tab').className = 'px-4 py-2 text-sm font-bold rounded-lg bg-teal-800 text-white shadow-sm hover:bg-teal-900 transition flex items-center gap-2';
-      document.getElementById('nav-apply-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition flex items-center gap-2';
-      document.getElementById('nav-guide-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition hidden md:flex items-center gap-2';
+      document.getElementById('nav-track-tab').className = TAB_ACTIVE_CLASS;
+      document.getElementById('nav-apply-tab').className = TAB_IDLE_CLASS;
+      document.getElementById('nav-guide-tab').className = TAB_IDLE_CLASS.replace('flex items-center', 'hidden md:flex items-center');
     });
 
     document.getElementById('nav-guide-tab')?.addEventListener('click', () => {
@@ -1124,9 +1127,9 @@
       document.getElementById('view-track').classList.add('hidden');
       document.getElementById('view-guide').classList.remove('hidden');
       document.getElementById('hero-section').classList.add('hidden');
-      document.getElementById('nav-guide-tab').className = 'px-4 py-2 text-sm font-bold rounded-lg bg-teal-800 text-white shadow-sm hover:bg-teal-900 transition hidden md:flex items-center gap-2';
-      document.getElementById('nav-apply-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition flex items-center gap-2';
-      document.getElementById('nav-track-tab').className = 'px-4 py-2 text-sm font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition flex items-center gap-2';
+      document.getElementById('nav-guide-tab').className = TAB_ACTIVE_CLASS.replace('flex items-center', 'hidden md:flex items-center');
+      document.getElementById('nav-apply-tab').className = TAB_IDLE_CLASS;
+      document.getElementById('nav-track-tab').className = TAB_IDLE_CLASS;
     });
   </script>
 

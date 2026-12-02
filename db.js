@@ -11,10 +11,10 @@ if (!DATABASE_URL) {
 }
 
 // JWT secret MUST be stable across serverless instances.
-const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
-if (!process.env.JWT_SECRET) {
-  console.warn('[SECURITY WARNING] JWT_SECRET env var is not set. Admin sessions will NOT work reliably across instances. Set JWT_SECRET in Vercel env vars.');
-}
+// If JWT_SECRET env var isn't explicitly set, derive a deterministic 256-bit HMAC secret
+// from DATABASE_URL so all Vercel serverless containers share the exact same signing key.
+const JWT_SECRET = process.env.JWT_SECRET ||
+  crypto.createHmac('sha256', 'SICHN-PGME-PORTAL-SESSION-V1').update(DATABASE_URL).digest('hex');
 
 const pool = new Pool({
   connectionString: DATABASE_URL,
@@ -151,7 +151,12 @@ async function runInit() {
 }
 
 function ensureInitialized() {
-  if (!initPromise) initPromise = runInit();
+  if (!initPromise) {
+    initPromise = runInit().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
   return initPromise;
 }
 
@@ -165,6 +170,7 @@ function hashPassword(password, salt = null) {
 }
 
 function verifyPassword(password, storedHash, salt) {
+  if (!password || !storedHash || !salt) return false;
   const hash = crypto.pbkdf2Sync(password, salt, 100000, 64, 'sha512').toString('hex');
   try {
     return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(storedHash, 'hex'));
@@ -189,7 +195,9 @@ function verifyToken(token) {
   if (parts.length !== 3) return null;
   const [header, data, signature] = parts;
   const expectedSig = crypto.createHmac('sha256', JWT_SECRET).update(`${header}.${data}`).digest('base64url');
-  if (signature !== expectedSig) return null;
+  const sigBuf = Buffer.from(signature);
+  const expBuf = Buffer.from(expectedSig);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) return null;
   try {
     const payload = JSON.parse(Buffer.from(data, 'base64url').toString('utf8'));
     if (payload.exp && Date.now() > payload.exp) return null;
@@ -482,6 +490,32 @@ async function getApplicationById(id) {
   return res.rows[0];
 }
 
+// Lightweight dossier query: avoids sending multi-MB base64 payloads inside JSON metadata
+async function getApplicationDossierById(id) {
+  const res = await pool.query(
+    `SELECT
+      id, tracking_id, access_token, full_name, father_name, cnic, dob, gender, mobile, email,
+      permanent_address, current_address, emergency_contact, emergency_relation,
+      qualification, degree_name, institute_name, institute_city, year_admission, year_completion,
+      marks_cgpa, is_enrolled, current_year, category, preferred_department, preferred_location,
+      preferred_duration, preferred_start_date, has_previous_internship, previous_internship_details,
+      why_join,
+      CASE WHEN doc_cnic IS NOT NULL AND doc_cnic <> '' THEN 'attached' ELSE NULL END AS doc_cnic,
+      CASE WHEN doc_resume IS NOT NULL AND doc_resume <> '' THEN 'attached' ELSE NULL END AS doc_resume,
+      CASE WHEN doc_photo IS NOT NULL AND doc_photo <> '' THEN 'attached' ELSE NULL END AS doc_photo,
+      CASE WHEN doc_enrollment IS NOT NULL AND doc_enrollment <> '' THEN 'attached' ELSE NULL END AS doc_enrollment,
+      CASE WHEN doc_transcript IS NOT NULL AND doc_transcript <> '' THEN 'attached' ELSE NULL END AS doc_transcript,
+      CASE WHEN doc_experience IS NOT NULL AND doc_experience <> '' THEN 'attached' ELSE NULL END AS doc_experience,
+      declaration_agreed, digital_signature, submitted_at, ip_address, user_agent,
+      status, score_academic, score_experience, score_sop, score_total,
+      assigned_department, assigned_supervisor, interview_date, interview_venue,
+      reviewer_remarks, decision_date, updated_at
+    FROM applications WHERE id = $1`,
+    [id]
+  );
+  return res.rows[0];
+}
+
 async function listApplications({ search, status, category, department, location, limit = 50, offset = 0 } = {}) {
   let sql = `SELECT ${LIST_COLUMNS} FROM applications WHERE 1=1`;
   const params = [];
@@ -606,7 +640,7 @@ async function getStats() {
 
 async function findAdminByEmailOrUsername(identifier) {
   const res = await pool.query(
-    'SELECT * FROM admins WHERE username = $1 OR email = $1',
+    'SELECT * FROM admins WHERE LOWER(username) = LOWER($1) OR LOWER(email) = LOWER($1)',
     [identifier]
   );
   return res.rows[0];
@@ -623,6 +657,7 @@ module.exports = {
   createApplication,
   getApplicationByTracking,
   getApplicationById,
+  getApplicationDossierById,
   listApplications,
   countApplications,
   updateStatus,
